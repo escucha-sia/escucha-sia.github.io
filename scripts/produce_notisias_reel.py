@@ -31,7 +31,9 @@ REELS_DIR.mkdir(parents=True, exist_ok=True)
 SPOTIFY_REELS_DIR.mkdir(parents=True, exist_ok=True)
 SHORTS_DIR.mkdir(parents=True, exist_ok=True)
 
-VOICE = "es-MX-DaliaNeural"
+VOICE = "es-US-PalomaNeural"
+RATE = "+8%"
+PITCH = "+6Hz"
 TARGET_DURATION = 45.0
 OUTPUT_SLUG = "notisIAs_01_Blackwell_VibeCoding_MCP"
 OUTPUT_MP4 = f"{OUTPUT_SLUG}.mp4"
@@ -42,7 +44,7 @@ CHUNKS = [
         "title": "01 • HARDWARE & CLOUD",
         "badge": "NVIDIA BLACKWELL: 130 kW",
         "text": "¡Arrancamos con las notisIAs de hoy! En Hardware: los racks Blackwell de NVIDIA consumen ciento treinta kilovatios, obligando a instalar refrigeración líquida directa al silicio para no derretirse.",
-        "start": 0.5,
+        "start": 0.0,
         "end": 12.3
     },
     {
@@ -50,7 +52,7 @@ CHUNKS = [
         "title": "02 • CIBERSEGURIDAD",
         "badge": "CRISIS DE SLOPSQUATTING",
         "text": "En Ciberseguridad: estalla el Slopsquatting. Piratas informáticos están creando librerías falsas que la inteligencia artificial alucina durante el Vaib Couding, infectando miles de proyectos.",
-        "start": 12.5,
+        "start": 12.3,
         "end": 24.3
     },
     {
@@ -58,40 +60,87 @@ CHUNKS = [
         "title": "03 • ARQUITECTURA & AGENTES",
         "badge": "MCP EN LA LINUX FOUNDATION",
         "text": "Y en Arquitectura: Anthropic donó el protocolo M C P a la Linux Foundation. El estándar para conectar modelos con herramientas locales ya fue adoptado por Open A I y Google.",
-        "start": 24.5,
+        "start": 24.3,
         "end": 35.2
     },
     {
         "id": "c3",
         "title": "DISPONIBLE EN SPOTIFY",
         "badge": "sIA PODCAST COMPLETO",
-        "text": "El análisis a fondo de estas notisIAs está en Spotify y escucha guion sia punto github punto io. ¡Soy Dalia y nos vemos mañana!",
-        "start": 35.5,
-        "end": 44.0
+        "text": "El análisis a fondo de estas notisIAs está en Spotify y escucha guion sia punto github punto io. ¡Soy Kai y nos vemos mañana!",
+        "start": 35.2,
+        "end": 45.0
     }
 ]
 
+def _get_audio_duration(path: Path) -> float:
+    res = subprocess.run(
+        ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "default=noprint_wrappers=1:nokey=1", str(path)],
+        stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, check=True
+    )
+    return float(res.stdout.strip())
+
+def _extract_lip_sync_keyframes(wav_path: Path, total_dur: float, step_s: float = 0.1) -> str:
+    """Extrae la envolvente RMS real del audio para sincronizar la boca pixelada de Kai."""
+    import wave, struct, math
+    with wave.open(str(wav_path), "rb") as wf:
+        sr = wf.getframerate()
+        n_frames = wf.getnframes()
+        raw = wf.readframes(n_frames)
+    samples = struct.unpack(f"<{len(raw)//2}h", raw)
+    win = int(sr * step_s)
+    kf_lines = []
+    n_steps = int(total_dur / step_s)
+    for i in range(n_steps + 1):
+        t = min(i * step_s, total_dur)
+        pct = (t / total_dur) * 100.0
+        start_idx = i * win
+        end_idx = min(start_idx + win, len(samples))
+        if start_idx >= len(samples):
+            rms = 0.0
+        else:
+            seg = samples[start_idx:end_idx]
+            rms = math.sqrt(sum(s * s for s in seg) / max(1, len(seg)))
+        # Umbral de voz activa
+        is_open = 1 if rms > 900 else 0
+        kf_lines.append(f"        {pct:.2f}% {{ opacity: {is_open}; }}")
+    return "\n".join(kf_lines)
+
 async def step1_synthesize_audio():
     print("="*70)
-    print("🎙️ PASO 1: Sintetizando audio de notisIAs con Dalia (+7%)...")
+    print("🎙️ PASO 1: Sintetizando audio de notisIAs con Kai (es-US-PalomaNeural +8% +6Hz)...")
     print("="*70)
     temp_dir = ENGINE_DIR / "temp_notisias_01"
     temp_dir.mkdir(parents=True, exist_ok=True)
 
     chunk_files = []
+    cursor = 0.0
     for idx, c in enumerate(CHUNKS):
         out_f = temp_dir / f"chunk_{idx}.mp3"
         clean = c["text"].replace("notisIAs", "notisias")
-        comm = edge_tts.Communicate(clean, VOICE, rate="+7%")
+        comm = edge_tts.Communicate(clean, VOICE, rate=RATE, pitch=PITCH)
         await comm.save(str(out_f))
+        dur = _get_audio_duration(out_f)
+        c["start"] = cursor
+        cursor += dur
+        c["end"] = cursor
         chunk_files.append(out_f)
-        print(f"   [OK] Bloque {idx+1}: {len(clean)} chars")
+        print(f"   [OK] Bloque {idx+1}: {len(clean)} chars ({dur:.2f}s)")
+    CHUNKS[-1]["end"] = TARGET_DURATION
 
     concat_list = temp_dir / "concat.txt"
     with open(concat_list, "w", encoding="utf-8") as f:
         for cf in chunk_files:
             p = str(cf).replace('\\', '/')
             f.write(f"file '{p}'\n")
+
+    # WAV temporal de voz pura para extraer envolvente exacta de lip-sync
+    voice_wav = temp_dir / "voice_only.wav"
+    subprocess.run([
+        "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
+        "-ac", "1", "-ar", "16000", "-t", str(TARGET_DURATION), str(voice_wav)
+    ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
+    lip_keyframes = _extract_lip_sync_keyframes(voice_wav, TARGET_DURATION, step_s=0.1)
 
     clip_audio = ENGINE_DIR / "assets" / "current_clip.mp3"
     music_src = BASE_DIR / "assets" / "audio_library" / "music_isolated_tension.mp3"
@@ -115,11 +164,16 @@ async def step1_synthesize_audio():
     ]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     print("✅ Pista de audio para notisIAs masterizada a -16 LUFS.")
+    return lip_keyframes
 
-def step2_build_split_screen_html():
+def step2_build_split_screen_html(lip_keyframes: str):
     print("="*70)
-    print("🎨 PASO 2: Construyendo Plantilla Split-Screen de notisIAs...")
+    print("🎨 PASO 2: Construyendo Plantilla Split-Screen de notisIAs (Kai 16-bit + Lip-Sync)...")
     print("="*70)
+
+    c0_end = (CHUNKS[0]["end"] / TARGET_DURATION) * 100.0
+    c1_end = (CHUNKS[1]["end"] / TARGET_DURATION) * 100.0
+    c2_end = (CHUNKS[2]["end"] / TARGET_DURATION) * 100.0
 
     scene_html = f"""<!doctype html>
 <html lang="es">
@@ -249,17 +303,40 @@ def step2_build_split_screen_html():
         color: #38bdf8;
       }}
 
-      .dalia-avatar {{
-        position: absolute;
-        bottom: 30px;
-        height: 640px;
+      .kai-stage {{
+        position: relative;
+        width: 580px;
+        height: 580px;
+        margin-bottom: 55px;
         z-index: 5;
-        filter: drop-shadow(0 15px 30px rgba(0,0,0,0.85));
-        animation: daliaFloat 4s ease-in-out infinite alternate;
+        animation: kaiFloat 2.4s ease-in-out infinite alternate;
       }}
-      @keyframes daliaFloat {{
-        0% {{ transform: translateY(0px) scale(1); }}
-        100% {{ transform: translateY(-8px) scale(1.008); }}
+      .kai-avatar {{
+        width: 100%;
+        height: 100%;
+        image-rendering: pixelated;
+        border-radius: 16px;
+        box-shadow: 0 18px 40px rgba(0,0,0,0.85), 0 0 28px rgba(56, 189, 248, 0.35);
+      }}
+      .kai-mouth-open {{
+        position: absolute;
+        left: 48.2%;
+        top: 40.8%;
+        width: 24px;
+        height: 12px;
+        background: #6b1d2f;
+        border: 2px solid #000000;
+        box-shadow: inset 0 -4px 0 #f472b6;
+        image-rendering: pixelated;
+        opacity: 0;
+        animation: lipSync 45s steps(1, end) forwards;
+      }}
+      @keyframes kaiFloat {{
+        0% {{ transform: translateY(0px); }}
+        100% {{ transform: translateY(-6px); }}
+      }}
+      @keyframes lipSync {{
+{lip_keyframes}
       }}
 
       /* ================= CENTER: TICKER / SUBTITLE STRIP (Y: 960 to 1100) ================= */
@@ -357,22 +434,22 @@ def step2_build_split_screen_html():
 
       /* ================= KEYFRAME ANIMATIONS (45.0s CLOSED) ================= */
       @keyframes animCue0 {{
-        0%, 26.89% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
-        27.56%, 100% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
+        0%, {c0_end:.2f}% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
+        {c0_end + 0.6:.2f}%, 100% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
       }}
       @keyframes animCue1 {{
-        0%, 26.89% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
-        27.56%, 53.56% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
-        54.22%, 100% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
+        0%, {c0_end:.2f}% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
+        {c0_end + 0.6:.2f}%, {c1_end:.2f}% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
+        {c1_end + 0.6:.2f}%, 100% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
       }}
       @keyframes animCue2 {{
-        0%, 53.56% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
-        54.22%, 77.78% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
-        78.44%, 100% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
+        0%, {c1_end:.2f}% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
+        {c1_end + 0.6:.2f}%, {c2_end:.2f}% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
+        {c2_end + 0.6:.2f}%, 100% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
       }}
       @keyframes animCue3 {{
-        0%, 77.78% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
-        78.44%, 100% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
+        0%, {c2_end:.2f}% {{ opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }}
+        {c2_end + 0.6:.2f}%, 100% {{ opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }}
       }}
 
       #screen-0, #sub-card-0 {{ animation: animCue0 45s linear forwards; }}
@@ -449,12 +526,15 @@ def step2_build_split_screen_html():
         </div>
       </div>
 
-      <!-- Top Half: Studio with Dalia -->
+      <!-- Top Half: Studio with Kai (16-bit Pixel Art) -->
       <div class="top-studio">
         <div class="studio-halo"></div>
-        <img id="dalia-img" class="dalia-avatar" src="../assets/dalia_host.png" alt="Dalia" />
+        <div class="kai-stage">
+          <img id="kai-img" class="kai-avatar" src="../assets/kai_upscaled.png" alt="Kai" />
+          <div class="kai-mouth-open"></div>
+        </div>
         <div class="studio-desk">
-          <div class="desk-label">CONDUCTORA • DALIA</div>
+          <div class="desk-label">CONDUCTORA • KAI</div>
           <div class="desk-channel">sIA PODCAST</div>
         </div>
       </div>
@@ -636,12 +716,12 @@ tags: [notisIAs, sia_podcast, split_screen, dalia_vtuber, tiktok]
     print(f"📝 Ficha Obsidian creada: {note_path}")
 
 async def main():
-    await step1_synthesize_audio()
-    step2_build_split_screen_html()
+    lip_keyframes = await step1_synthesize_audio()
+    step2_build_split_screen_html(lip_keyframes)
     target_mp4 = step3_render_video()
     step4_verify(target_mp4)
     step5_obsidian_note()
-    print("\n🚀 ¡PILOTO DE notisIAs PRODUCIDO AL 100%!")
+    print("\n🚀 ¡PILOTO DE notisIAs (KAI 16-BIT + LIP-SYNC) PRODUCIDO AL 100%!")
 
 if __name__ == '__main__':
     asyncio.run(main())
