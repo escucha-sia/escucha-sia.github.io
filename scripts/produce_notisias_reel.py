@@ -80,8 +80,8 @@ def _get_audio_duration(path: Path) -> float:
     )
     return float(res.stdout.strip())
 
-def _extract_lip_sync_keyframes(wav_path: Path, total_dur: float, step_s: float = 0.1) -> str:
-    """Extrae la envolvente RMS real del audio para sincronizar la boca pixelada de Kai."""
+def _extract_audio_sync_keyframes(wav_path: Path, total_dur: float, step_s: float = 0.1) -> tuple[str, str]:
+    """Extrae la envolvente RMS real del audio para sincronizar boca, cabeza y manos de Kai."""
     import wave, struct, math
     with wave.open(str(wav_path), "rb") as wf:
         sr = wf.getframerate()
@@ -89,7 +89,8 @@ def _extract_lip_sync_keyframes(wav_path: Path, total_dur: float, step_s: float 
         raw = wf.readframes(n_frames)
     samples = struct.unpack(f"<{len(raw)//2}h", raw)
     win = int(sr * step_s)
-    kf_lines = []
+    lip_lines = []
+    motion_lines = []
     n_steps = int(total_dur / step_s)
     for i in range(n_steps + 1):
         t = min(i * step_s, total_dur)
@@ -101,10 +102,45 @@ def _extract_lip_sync_keyframes(wav_path: Path, total_dur: float, step_s: float 
         else:
             seg = samples[start_idx:end_idx]
             rms = math.sqrt(sum(s * s for s in seg) / max(1, len(seg)))
-        # Umbral de voz activa
         is_open = 1 if rms > 900 else 0
-        kf_lines.append(f"        {pct:.2f}% {{ opacity: {is_open}; }}")
-    return "\n".join(kf_lines)
+        lip_lines.append(f"        {pct:.2f}% {{ opacity: {is_open}; }}")
+
+        # Movimiento expresivo de cabeza y torso/manos proporcional al énfasis de la voz
+        energy = min(1.0, rms / 6500.0)
+        if rms > 900:
+            rot = math.sin(i * 0.85) * (2.6 * energy + 0.8)
+            ty = -abs(math.sin(i * 1.1)) * (10.0 * energy + 3.0)
+            tx = math.cos(i * 0.6) * (4.0 * energy)
+            sc = 1.0 + (0.018 * energy)
+        else:
+            rot = 0.0
+            ty = 0.0
+            tx = 0.0
+            sc = 1.0
+        motion_lines.append(f"        {pct:.2f}% {{ transform: translate({tx:.1f}px, {ty:.1f}px) rotate({rot:.2f}deg) scale({sc:.3f}); }}")
+    return "\n".join(lip_lines), "\n".join(motion_lines)
+
+def _build_karaoke_block(display_text: str, start_s: float, end_s: float, total_dur: float, block_idx: int) -> tuple[str, str]:
+    """Genera spans palabra por palabra y sus keyframes CSS sincronizados al bloque de audio."""
+    words = display_text.split()
+    dur = max(0.5, end_s - start_s)
+    step = dur / max(1, len(words))
+    spans = []
+    kf_css = []
+    for wi, w in enumerate(words):
+        w_start = ((start_s + wi * step) / total_dur) * 100.0
+        w_end = ((start_s + (wi + 1) * step) / total_dur) * 100.0
+        cls = f"kw-{block_idx}-{wi}"
+        spans.append(f'<span class="kw {cls}">{w}</span>')
+        kf_css.append(
+            f"      @keyframes kf_{block_idx}_{wi} {{\n"
+            f"        0%, {max(0.0, w_start - 0.05):.2f}% {{ color: #ffffff; text-shadow: none; }}\n"
+            f"        {w_start:.2f}%, {min(100.0, w_end):.2f}% {{ color: #facc15; text-shadow: 0 0 12px rgba(250, 204, 21, 0.55); }}\n"
+            f"        {min(100.0, w_end + 0.05):.2f}%, 100% {{ color: #e2e8f0; text-shadow: none; }}\n"
+            f"      }}\n"
+            f"      .{cls} {{ animation: kf_{block_idx}_{wi} 45s steps(1, end) forwards; }}"
+        )
+    return " ".join(spans), "\n".join(kf_css)
 
 async def step1_synthesize_audio():
     print("="*70)
@@ -140,7 +176,7 @@ async def step1_synthesize_audio():
         "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", str(concat_list),
         "-ac", "1", "-ar", "16000", "-t", str(TARGET_DURATION), str(voice_wav)
     ], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
-    lip_keyframes = _extract_lip_sync_keyframes(voice_wav, TARGET_DURATION, step_s=0.1)
+    lip_keyframes, motion_keyframes = _extract_audio_sync_keyframes(voice_wav, TARGET_DURATION, step_s=0.1)
 
     clip_audio = ENGINE_DIR / "assets" / "current_clip.mp3"
     music_src = BASE_DIR / "assets" / "audio_library" / "music_isolated_tension.mp3"
@@ -164,9 +200,9 @@ async def step1_synthesize_audio():
     ]
     subprocess.run(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
     print("✅ Pista de audio para notisIAs masterizada a -16 LUFS.")
-    return lip_keyframes
+    return lip_keyframes, motion_keyframes
 
-def step2_build_split_screen_html(lip_keyframes: str):
+def step2_build_split_screen_html(lip_keyframes: str, motion_keyframes: str):
     print("="*70)
     print("🎨 PASO 2: Construyendo Plantilla Split-Screen de notisIAs (Kai 16-bit + Lip-Sync)...")
     print("="*70)
@@ -174,6 +210,20 @@ def step2_build_split_screen_html(lip_keyframes: str):
     c0_end = (CHUNKS[0]["end"] / TARGET_DURATION) * 100.0
     c1_end = (CHUNKS[1]["end"] / TARGET_DURATION) * 100.0
     c2_end = (CHUNKS[2]["end"] / TARGET_DURATION) * 100.0
+
+    sub_texts = [
+        "¡Arrancamos con las notisIAs de hoy! En Hardware: los racks Blackwell de NVIDIA consumen 130 kW...",
+        "En Ciberseguridad: estalla el Slopsquatting. Librerías falsas que la IA alucina durante el Vibe Coding...",
+        "Y en Arquitectura: Anthropic donó el protocolo MCP a la Linux Foundation. El estándar ya adoptado por OpenAI y Google...",
+        "El análisis a fondo de estas notisIAs está en Spotify y en escucha-sia.github.io. ¡Soy Kai y nos vemos mañana!"
+    ]
+    karaoke_spans = []
+    karaoke_css_parts = []
+    for idx, txt in enumerate(sub_texts):
+        sp, css_p = _build_karaoke_block(txt, CHUNKS[idx]["start"], CHUNKS[idx]["end"], TARGET_DURATION, idx)
+        karaoke_spans.append(sp)
+        karaoke_css_parts.append(css_p)
+    karaoke_css = "\n".join(karaoke_css_parts)
 
     scene_html = f"""<!doctype html>
 <html lang="es">
@@ -305,35 +355,34 @@ def step2_build_split_screen_html(lip_keyframes: str):
 
       .kai-stage {{
         position: relative;
-        width: 580px;
-        height: 580px;
-        margin-bottom: 55px;
+        width: 590px;
+        height: 590px;
+        margin-bottom: 50px;
         z-index: 5;
-        animation: kaiFloat 2.4s ease-in-out infinite alternate;
+        transform-origin: center bottom;
+        animation: kaiMotion 45s linear forwards;
       }}
       .kai-avatar {{
         width: 100%;
         height: 100%;
-        image-rendering: pixelated;
-        border-radius: 16px;
+        border-radius: 18px;
         box-shadow: 0 18px 40px rgba(0,0,0,0.85), 0 0 28px rgba(56, 189, 248, 0.35);
       }}
       .kai-mouth-open {{
         position: absolute;
-        left: 48.2%;
-        top: 40.8%;
-        width: 24px;
-        height: 12px;
-        background: #6b1d2f;
-        border: 2px solid #000000;
-        box-shadow: inset 0 -4px 0 #f472b6;
-        image-rendering: pixelated;
+        left: 46.8%;
+        top: 41.2%;
+        width: 22px;
+        height: 10px;
+        background: #7f1d1d;
+        border: 2px solid #1e1b4b;
+        border-radius: 4px;
+        box-shadow: inset 0 -3px 0 #fb7185;
         opacity: 0;
         animation: lipSync 45s steps(1, end) forwards;
       }}
-      @keyframes kaiFloat {{
-        0% {{ transform: translateY(0px); }}
-        100% {{ transform: translateY(-6px); }}
+      @keyframes kaiMotion {{
+{motion_keyframes}
       }}
       @keyframes lipSync {{
 {lip_keyframes}
@@ -457,6 +506,8 @@ def step2_build_split_screen_html(lip_keyframes: str):
       #screen-2, #sub-card-2 {{ animation: animCue2 45s linear forwards; }}
       #screen-3, #sub-card-3 {{ animation: animCue3 45s linear forwards; }}
 
+{karaoke_css}
+
       .vw-tag {{
         display: inline-block;
         padding: 8px 18px;
@@ -530,7 +581,7 @@ def step2_build_split_screen_html(lip_keyframes: str):
       <div class="top-studio">
         <div class="studio-halo"></div>
         <div class="kai-stage">
-          <img id="kai-img" class="kai-avatar" src="../assets/kai_upscaled.png" alt="Kai" />
+          <img id="kai-img" class="kai-avatar" src="../assets/kai_90s.png" alt="Kai" />
           <div class="kai-mouth-open"></div>
         </div>
         <div class="studio-desk">
@@ -539,23 +590,23 @@ def step2_build_split_screen_html(lip_keyframes: str):
         </div>
       </div>
 
-      <!-- Center Strip: Dynamic Subtitles (4 Cues) -->
+      <!-- Center Strip: Dynamic Subtitles (4 Cues Karaoke Word-by-Word) -->
       <div class="center-strip">
         <div id="sub-card-0" class="sub-card">
           <div class="strip-badge">01 • HARDWARE & CLOUD</div>
-          <div class="strip-text">¡Arrancamos con las <span class="hl">notisIAs</span> de hoy! En Hardware: los racks Blackwell de NVIDIA consumen 130 kW...</div>
+          <div class="strip-text">{karaoke_spans[0]}</div>
         </div>
         <div id="sub-card-1" class="sub-card">
           <div class="strip-badge">02 • CIBERSEGURIDAD</div>
-          <div class="strip-text">En Ciberseguridad: estalla el <span class="hl">Slopsquatting</span>. Librerías falsas que la IA alucina durante el Vibe Coding...</div>
+          <div class="strip-text">{karaoke_spans[1]}</div>
         </div>
         <div id="sub-card-2" class="sub-card">
           <div class="strip-badge">03 • ARQUITECTURA & AGENTES</div>
-          <div class="strip-text">Y en Arquitectura: Anthropic donó el <span class="hl">protocolo MCP</span> a la Linux Foundation. El estándar ya adoptado por OpenAI y Google...</div>
+          <div class="strip-text">{karaoke_spans[2]}</div>
         </div>
         <div id="sub-card-3" class="sub-card">
           <div class="strip-badge">DISPONIBLE EN SPOTIFY</div>
-          <div class="strip-text">El análisis a fondo de estas <span class="hl">notisIAs</span> está en Spotify y en <span class="hl">escucha-sia.github.io</span>...</div>
+          <div class="strip-text">{karaoke_spans[3]}</div>
         </div>
       </div>
 
@@ -716,8 +767,8 @@ tags: [notisIAs, sia_podcast, split_screen, dalia_vtuber, tiktok]
     print(f"📝 Ficha Obsidian creada: {note_path}")
 
 async def main():
-    lip_keyframes = await step1_synthesize_audio()
-    step2_build_split_screen_html(lip_keyframes)
+    lip_keyframes, motion_keyframes = await step1_synthesize_audio()
+    step2_build_split_screen_html(lip_keyframes, motion_keyframes)
     target_mp4 = step3_render_video()
     step4_verify(target_mp4)
     step5_obsidian_note()

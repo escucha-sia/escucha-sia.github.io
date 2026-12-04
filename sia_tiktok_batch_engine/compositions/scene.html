@@ -2,895 +2,159 @@
 <html lang="es">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=1080, height=1920" />
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,900&family=Space+Grotesk:wght@600;700;800;900&family=JetBrains+Mono:wght@700;800&display=swap');
-
+      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Space+Grotesk:wght@600;700&display=swap');
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body {
-        width: 1080px;
-        height: 1920px;
-        background: #060810;
-        color: #ffffff;
-        font-family: 'Space Grotesk', sans-serif;
-        overflow: hidden;
-        position: relative;
+      body { width: 1080px; height: 1920px; background: #05060a; color: #f8fafc; font-family: 'Space Grotesk', sans-serif; overflow: hidden; }
+      .header { position: absolute; top: 160px; left: 60px; right: 60px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
+      .badge { background: rgba(249, 115, 22, 0.15); border: 2px solid #f97316; color: #fb923c; padding: 10px 22px; border-radius: 999px; font-weight: 900; font-size: 22px; letter-spacing: 2px; }
+      .title-box { position: absolute; top: 250px; left: 60px; right: 60px; z-index: 20; }
+      .ep-title { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 900; line-height: 1.1; color: #ffffff; text-shadow: 0 4px 24px rgba(249, 115, 22, 0.45); }
+      .stage { position: absolute; top: 410px; left: 60px; right: 60px; height: 760px; border-radius: 28px; border: 2px solid rgba(249, 115, 22, 0.35); background: radial-gradient(circle at 50% 25%, #2a1205 0%, #05060a 75%); overflow: hidden; }
+      .sc-layer { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 48px; text-align: center; opacity: 0; }
+      .sc-icon { font-size: 140px; margin-bottom: 24px; filter: drop-shadow(0 0 30px rgba(249,115,22,0.5)); }
+      .sc-label { font-size: 28px; font-weight: 800; color: #fdba74; letter-spacing: 3px; text-transform: uppercase; }
+      .sub-box { position: absolute; top: 1210px; left: 60px; right: 60px; height: 240px; background: rgba(15, 23, 42, 0.9); border: 2px solid #334155; border-radius: 24px; display: flex; align-items: center; justify-content: center; padding: 28px 36px; overflow: hidden; }
+      .sub-line { position: absolute; left: 36px; right: 36px; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.35; color: #ffffff; opacity: 0; }
+      .footer { position: absolute; bottom: 180px; left: 60px; right: 60px; display: flex; justify-content: space-between; font-size: 22px; color: #94a3b8; font-weight: 700; }
+      @keyframes scK0 { 0%, 20.35% { opacity: 1; } 20.55%, 100% { opacity: 0; } }
+      #sc-0 { animation: scK0 270.91s linear forwards; }
+      @keyframes scK1 { 0%, 20.35% { opacity: 0; } 20.55%, 41.53% { opacity: 1; } 41.73%, 100% { opacity: 0; } }
+      #sc-1 { animation: scK1 270.91s linear forwards; }
+      @keyframes scK2 { 0%, 41.53% { opacity: 0; } 41.73%, 55.64% { opacity: 1; } 55.84%, 100% { opacity: 0; } }
+      #sc-2 { animation: scK2 270.91s linear forwards; }
+      @keyframes scK3 { 0%, 55.64% { opacity: 0; } 55.84%, 74.96% { opacity: 1; } 75.16%, 100% { opacity: 0; } }
+      #sc-3 { animation: scK3 270.91s linear forwards; }
+      @keyframes scK4 { 0%, 74.96% { opacity: 0; } 75.16%, 100% { opacity: 1; } }
+      #sc-4 { animation: scK4 270.91s linear forwards; }
+      @keyframes subK0 {
+        0%, 0.00% { opacity: 0; transform: translateY(10px); }
+        0.00%, 5.55% { opacity: 1; transform: translateY(0); }
+        5.60%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-
-      /* Background Grid */
-      .bg-grid {
-        position: absolute;
-        inset: 0;
-        background-image: 
-          linear-gradient(to right, rgba(6, 182, 212, 0.05) 1px, transparent 1px),
-          linear-gradient(to bottom, rgba(6, 182, 212, 0.05) 1px, transparent 1px);
-        background-size: 40px 40px;
+      #sub-0 { animation: subK0 270.91s linear forwards; }
+      @keyframes subK1 {
+        0%, 5.50% { opacity: 0; transform: translateY(10px); }
+        5.55%, 15.19% { opacity: 1; transform: translateY(0); }
+        15.24%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-
-      /* Studio Header: Top 150px to 220px */
-      .header-bar {
-        position: absolute;
-        top: 140px;
-        left: 60px;
-        right: 60px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        z-index: 50;
+      #sub-1 { animation: subK1 270.91s linear forwards; }
+      @keyframes subK2 {
+        0%, 15.14% { opacity: 0; transform: translateY(10px); }
+        15.19%, 20.35% { opacity: 1; transform: translateY(0); }
+        20.40%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .brand-badge {
-        background: #0f172a;
-        border: 2px solid #06b6d4;
-        padding: 10px 24px;
-        border-radius: 999px;
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        box-shadow: 0 0 25px rgba(6, 182, 212, 0.35);
+      #sub-2 { animation: subK2 270.91s linear forwards; }
+      @keyframes subK3 {
+        0%, 20.30% { opacity: 0; transform: translateY(10px); }
+        20.35%, 26.96% { opacity: 1; transform: translateY(0); }
+        27.01%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .brand-name {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 900;
-        font-size: 28px;
-        letter-spacing: 1px;
+      #sub-3 { animation: subK3 270.91s linear forwards; }
+      @keyframes subK4 {
+        0%, 26.91% { opacity: 0; transform: translateY(10px); }
+        26.96%, 34.66% { opacity: 1; transform: translateY(0); }
+        34.71%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .brand-name span {
-        color: #06b6d4;
+      #sub-4 { animation: subK4 270.91s linear forwards; }
+      @keyframes subK5 {
+        0%, 34.61% { opacity: 0; transform: translateY(10px); }
+        34.66%, 41.53% { opacity: 1; transform: translateY(0); }
+        41.58%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .live-tag {
-        display: flex;
-        align-items: center;
-        gap: 8px;
-        font-size: 20px;
-        font-weight: 800;
-        color: #ef4444;
+      #sub-5 { animation: subK5 270.91s linear forwards; }
+      @keyframes subK6 {
+        0%, 41.48% { opacity: 0; transform: translateY(10px); }
+        41.53%, 49.16% { opacity: 1; transform: translateY(0); }
+        49.21%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .live-dot {
-        width: 12px;
-        height: 12px;
-        background: #ef4444;
-        border-radius: 50%;
-        box-shadow: 0 0 10px #ef4444;
+      #sub-6 { animation: subK6 270.91s linear forwards; }
+      @keyframes subK7 {
+        0%, 49.11% { opacity: 0; transform: translateY(10px); }
+        49.16%, 55.64% { opacity: 1; transform: translateY(0); }
+        55.69%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-
-      /* ================= TOP HALF: VIRTUAL STUDIO (Y: 220 to 930) ================= */
-      .top-studio {
-        position: absolute;
-        top: 220px;
-        left: 60px;
-        right: 60px;
-        height: 720px;
-        border-radius: 28px;
-        background: radial-gradient(circle at 50% 30%, #1e1b4b 0%, #090919 80%);
-        border: 2px solid rgba(168, 85, 247, 0.3);
-        box-shadow: 0 20px 40px rgba(0,0,0,0.7), inset 0 0 60px rgba(168, 85, 247, 0.15);
-        overflow: hidden;
-        display: flex;
-        align-items: flex-end;
-        justify-content: center;
+      #sub-7 { animation: subK7 270.91s linear forwards; }
+      @keyframes subK8 {
+        0%, 55.59% { opacity: 0; transform: translateY(10px); }
+        55.64%, 61.92% { opacity: 1; transform: translateY(0); }
+        61.97%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-
-      .studio-halo {
-        position: absolute;
-        top: 20px;
-        width: 480px;
-        height: 480px;
-        background: radial-gradient(circle, rgba(168, 85, 247, 0.35) 0%, transparent 70%);
-        filter: blur(40px);
+      #sub-8 { animation: subK8 270.91s linear forwards; }
+      @keyframes subK9 {
+        0%, 61.87% { opacity: 0; transform: translateY(10px); }
+        61.92%, 68.45% { opacity: 1; transform: translateY(0); }
+        68.50%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-
-      .studio-desk {
-        position: absolute;
-        bottom: 0;
-        left: 0;
-        right: 0;
-        height: 120px;
-        background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-        border-top: 3px solid #38bdf8;
-        box-shadow: 0 -10px 25px rgba(56, 189, 248, 0.25);
-        z-index: 10;
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 0 50px;
+      #sub-9 { animation: subK9 270.91s linear forwards; }
+      @keyframes subK10 {
+        0%, 68.40% { opacity: 0; transform: translateY(10px); }
+        68.45%, 74.96% { opacity: 1; transform: translateY(0); }
+        75.01%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .desk-label {
-        font-size: 20px;
-        font-weight: 800;
-        letter-spacing: 2px;
-        color: #94a3b8;
+      #sub-10 { animation: subK10 270.91s linear forwards; }
+      @keyframes subK11 {
+        0%, 74.91% { opacity: 0; transform: translateY(10px); }
+        74.96%, 81.66% { opacity: 1; transform: translateY(0); }
+        81.71%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .desk-channel {
-        font-size: 22px;
-        font-weight: 900;
-        color: #38bdf8;
+      #sub-11 { animation: subK11 270.91s linear forwards; }
+      @keyframes subK12 {
+        0%, 81.61% { opacity: 0; transform: translateY(10px); }
+        81.66%, 88.78% { opacity: 1; transform: translateY(0); }
+        88.83%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-
-      .kai-stage {
-        position: relative;
-        width: 580px;
-        height: 580px;
-        margin-bottom: 55px;
-        z-index: 5;
-        animation: kaiFloat 2.4s ease-in-out infinite alternate;
+      #sub-12 { animation: subK12 270.91s linear forwards; }
+      @keyframes subK13 {
+        0%, 88.73% { opacity: 0; transform: translateY(10px); }
+        88.78%, 94.85% { opacity: 1; transform: translateY(0); }
+        94.90%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .kai-avatar {
-        width: 100%;
-        height: 100%;
-        image-rendering: pixelated;
-        border-radius: 16px;
-        box-shadow: 0 18px 40px rgba(0,0,0,0.85), 0 0 28px rgba(56, 189, 248, 0.35);
+      #sub-13 { animation: subK13 270.91s linear forwards; }
+      @keyframes subK14 {
+        0%, 94.80% { opacity: 0; transform: translateY(10px); }
+        94.85%, 100.00% { opacity: 1; transform: translateY(0); }
+        100.00%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      .kai-mouth-open {
-        position: absolute;
-        left: 48.2%;
-        top: 40.8%;
-        width: 24px;
-        height: 12px;
-        background: #6b1d2f;
-        border: 2px solid #000000;
-        box-shadow: inset 0 -4px 0 #f472b6;
-        image-rendering: pixelated;
-        opacity: 0;
-        animation: lipSync 45s steps(1, end) forwards;
-      }
-      @keyframes kaiFloat {
-        0% { transform: translateY(0px); }
-        100% { transform: translateY(-6px); }
-      }
-      @keyframes lipSync {
-        0.00% { opacity: 0; }
-        0.22% { opacity: 1; }
-        0.44% { opacity: 1; }
-        0.67% { opacity: 1; }
-        0.89% { opacity: 1; }
-        1.11% { opacity: 1; }
-        1.33% { opacity: 1; }
-        1.56% { opacity: 1; }
-        1.78% { opacity: 1; }
-        2.00% { opacity: 1; }
-        2.22% { opacity: 1; }
-        2.44% { opacity: 1; }
-        2.67% { opacity: 1; }
-        2.89% { opacity: 1; }
-        3.11% { opacity: 1; }
-        3.33% { opacity: 1; }
-        3.56% { opacity: 1; }
-        3.78% { opacity: 0; }
-        4.00% { opacity: 0; }
-        4.22% { opacity: 0; }
-        4.44% { opacity: 0; }
-        4.67% { opacity: 0; }
-        4.89% { opacity: 0; }
-        5.11% { opacity: 0; }
-        5.33% { opacity: 0; }
-        5.56% { opacity: 1; }
-        5.78% { opacity: 1; }
-        6.00% { opacity: 1; }
-        6.22% { opacity: 1; }
-        6.44% { opacity: 1; }
-        6.67% { opacity: 1; }
-        6.89% { opacity: 0; }
-        7.11% { opacity: 0; }
-        7.33% { opacity: 1; }
-        7.56% { opacity: 1; }
-        7.78% { opacity: 1; }
-        8.00% { opacity: 1; }
-        8.22% { opacity: 1; }
-        8.44% { opacity: 1; }
-        8.67% { opacity: 1; }
-        8.89% { opacity: 1; }
-        9.11% { opacity: 1; }
-        9.33% { opacity: 1; }
-        9.56% { opacity: 1; }
-        9.78% { opacity: 1; }
-        10.00% { opacity: 1; }
-        10.22% { opacity: 1; }
-        10.44% { opacity: 1; }
-        10.67% { opacity: 1; }
-        10.89% { opacity: 1; }
-        11.11% { opacity: 1; }
-        11.33% { opacity: 1; }
-        11.56% { opacity: 1; }
-        11.78% { opacity: 1; }
-        12.00% { opacity: 1; }
-        12.22% { opacity: 1; }
-        12.44% { opacity: 1; }
-        12.67% { opacity: 1; }
-        12.89% { opacity: 1; }
-        13.11% { opacity: 1; }
-        13.33% { opacity: 1; }
-        13.56% { opacity: 1; }
-        13.78% { opacity: 0; }
-        14.00% { opacity: 1; }
-        14.22% { opacity: 0; }
-        14.44% { opacity: 0; }
-        14.67% { opacity: 1; }
-        14.89% { opacity: 1; }
-        15.11% { opacity: 1; }
-        15.33% { opacity: 1; }
-        15.56% { opacity: 1; }
-        15.78% { opacity: 1; }
-        16.00% { opacity: 1; }
-        16.22% { opacity: 1; }
-        16.44% { opacity: 1; }
-        16.67% { opacity: 1; }
-        16.89% { opacity: 1; }
-        17.11% { opacity: 1; }
-        17.33% { opacity: 1; }
-        17.56% { opacity: 1; }
-        17.78% { opacity: 1; }
-        18.00% { opacity: 1; }
-        18.22% { opacity: 1; }
-        18.44% { opacity: 1; }
-        18.67% { opacity: 1; }
-        18.89% { opacity: 1; }
-        19.11% { opacity: 1; }
-        19.33% { opacity: 1; }
-        19.56% { opacity: 1; }
-        19.78% { opacity: 1; }
-        20.00% { opacity: 1; }
-        20.22% { opacity: 1; }
-        20.44% { opacity: 1; }
-        20.67% { opacity: 1; }
-        20.89% { opacity: 1; }
-        21.11% { opacity: 1; }
-        21.33% { opacity: 1; }
-        21.56% { opacity: 1; }
-        21.78% { opacity: 1; }
-        22.00% { opacity: 1; }
-        22.22% { opacity: 1; }
-        22.44% { opacity: 1; }
-        22.67% { opacity: 1; }
-        22.89% { opacity: 0; }
-        23.11% { opacity: 0; }
-        23.33% { opacity: 0; }
-        23.56% { opacity: 0; }
-        23.78% { opacity: 0; }
-        24.00% { opacity: 0; }
-        24.22% { opacity: 0; }
-        24.44% { opacity: 0; }
-        24.67% { opacity: 0; }
-        24.89% { opacity: 0; }
-        25.11% { opacity: 1; }
-        25.33% { opacity: 1; }
-        25.56% { opacity: 1; }
-        25.78% { opacity: 1; }
-        26.00% { opacity: 1; }
-        26.22% { opacity: 1; }
-        26.44% { opacity: 1; }
-        26.67% { opacity: 1; }
-        26.89% { opacity: 1; }
-        27.11% { opacity: 0; }
-        27.33% { opacity: 0; }
-        27.56% { opacity: 1; }
-        27.78% { opacity: 1; }
-        28.00% { opacity: 1; }
-        28.22% { opacity: 1; }
-        28.44% { opacity: 1; }
-        28.67% { opacity: 1; }
-        28.89% { opacity: 1; }
-        29.11% { opacity: 1; }
-        29.33% { opacity: 1; }
-        29.56% { opacity: 1; }
-        29.78% { opacity: 1; }
-        30.00% { opacity: 1; }
-        30.22% { opacity: 1; }
-        30.44% { opacity: 1; }
-        30.67% { opacity: 0; }
-        30.89% { opacity: 0; }
-        31.11% { opacity: 0; }
-        31.33% { opacity: 0; }
-        31.56% { opacity: 0; }
-        31.78% { opacity: 0; }
-        32.00% { opacity: 0; }
-        32.22% { opacity: 0; }
-        32.44% { opacity: 1; }
-        32.67% { opacity: 1; }
-        32.89% { opacity: 1; }
-        33.11% { opacity: 1; }
-        33.33% { opacity: 1; }
-        33.56% { opacity: 1; }
-        33.78% { opacity: 1; }
-        34.00% { opacity: 1; }
-        34.22% { opacity: 1; }
-        34.44% { opacity: 1; }
-        34.67% { opacity: 1; }
-        34.89% { opacity: 0; }
-        35.11% { opacity: 1; }
-        35.33% { opacity: 1; }
-        35.56% { opacity: 1; }
-        35.78% { opacity: 1; }
-        36.00% { opacity: 1; }
-        36.22% { opacity: 1; }
-        36.44% { opacity: 1; }
-        36.67% { opacity: 1; }
-        36.89% { opacity: 1; }
-        37.11% { opacity: 1; }
-        37.33% { opacity: 1; }
-        37.56% { opacity: 1; }
-        37.78% { opacity: 1; }
-        38.00% { opacity: 1; }
-        38.22% { opacity: 1; }
-        38.44% { opacity: 1; }
-        38.67% { opacity: 1; }
-        38.89% { opacity: 1; }
-        39.11% { opacity: 1; }
-        39.33% { opacity: 1; }
-        39.56% { opacity: 1; }
-        39.78% { opacity: 1; }
-        40.00% { opacity: 1; }
-        40.22% { opacity: 1; }
-        40.44% { opacity: 1; }
-        40.67% { opacity: 1; }
-        40.89% { opacity: 1; }
-        41.11% { opacity: 1; }
-        41.33% { opacity: 1; }
-        41.56% { opacity: 1; }
-        41.78% { opacity: 1; }
-        42.00% { opacity: 1; }
-        42.22% { opacity: 1; }
-        42.44% { opacity: 1; }
-        42.67% { opacity: 1; }
-        42.89% { opacity: 1; }
-        43.11% { opacity: 1; }
-        43.33% { opacity: 1; }
-        43.56% { opacity: 1; }
-        43.78% { opacity: 1; }
-        44.00% { opacity: 0; }
-        44.22% { opacity: 1; }
-        44.44% { opacity: 1; }
-        44.67% { opacity: 1; }
-        44.89% { opacity: 1; }
-        45.11% { opacity: 1; }
-        45.33% { opacity: 1; }
-        45.56% { opacity: 1; }
-        45.78% { opacity: 1; }
-        46.00% { opacity: 1; }
-        46.22% { opacity: 1; }
-        46.44% { opacity: 1; }
-        46.67% { opacity: 1; }
-        46.89% { opacity: 1; }
-        47.11% { opacity: 0; }
-        47.33% { opacity: 0; }
-        47.56% { opacity: 1; }
-        47.78% { opacity: 0; }
-        48.00% { opacity: 0; }
-        48.22% { opacity: 0; }
-        48.44% { opacity: 0; }
-        48.67% { opacity: 0; }
-        48.89% { opacity: 0; }
-        49.11% { opacity: 0; }
-        49.33% { opacity: 0; }
-        49.56% { opacity: 0; }
-        49.78% { opacity: 1; }
-        50.00% { opacity: 1; }
-        50.22% { opacity: 1; }
-        50.44% { opacity: 1; }
-        50.67% { opacity: 1; }
-        50.89% { opacity: 1; }
-        51.11% { opacity: 1; }
-        51.33% { opacity: 1; }
-        51.56% { opacity: 0; }
-        51.78% { opacity: 0; }
-        52.00% { opacity: 0; }
-        52.22% { opacity: 1; }
-        52.44% { opacity: 1; }
-        52.67% { opacity: 1; }
-        52.89% { opacity: 1; }
-        53.11% { opacity: 0; }
-        53.33% { opacity: 1; }
-        53.56% { opacity: 1; }
-        53.78% { opacity: 1; }
-        54.00% { opacity: 1; }
-        54.22% { opacity: 1; }
-        54.44% { opacity: 1; }
-        54.67% { opacity: 1; }
-        54.89% { opacity: 1; }
-        55.11% { opacity: 1; }
-        55.33% { opacity: 1; }
-        55.56% { opacity: 1; }
-        55.78% { opacity: 1; }
-        56.00% { opacity: 1; }
-        56.22% { opacity: 1; }
-        56.44% { opacity: 1; }
-        56.67% { opacity: 1; }
-        56.89% { opacity: 1; }
-        57.11% { opacity: 1; }
-        57.33% { opacity: 1; }
-        57.56% { opacity: 1; }
-        57.78% { opacity: 1; }
-        58.00% { opacity: 1; }
-        58.22% { opacity: 1; }
-        58.44% { opacity: 1; }
-        58.67% { opacity: 1; }
-        58.89% { opacity: 0; }
-        59.11% { opacity: 0; }
-        59.33% { opacity: 0; }
-        59.56% { opacity: 0; }
-        59.78% { opacity: 0; }
-        60.00% { opacity: 0; }
-        60.22% { opacity: 0; }
-        60.44% { opacity: 0; }
-        60.67% { opacity: 1; }
-        60.89% { opacity: 1; }
-        61.11% { opacity: 1; }
-        61.33% { opacity: 1; }
-        61.56% { opacity: 1; }
-        61.78% { opacity: 1; }
-        62.00% { opacity: 1; }
-        62.22% { opacity: 1; }
-        62.44% { opacity: 1; }
-        62.67% { opacity: 1; }
-        62.89% { opacity: 1; }
-        63.11% { opacity: 1; }
-        63.33% { opacity: 1; }
-        63.56% { opacity: 1; }
-        63.78% { opacity: 1; }
-        64.00% { opacity: 1; }
-        64.22% { opacity: 1; }
-        64.44% { opacity: 1; }
-        64.67% { opacity: 1; }
-        64.89% { opacity: 1; }
-        65.11% { opacity: 1; }
-        65.33% { opacity: 1; }
-        65.56% { opacity: 1; }
-        65.78% { opacity: 1; }
-        66.00% { opacity: 1; }
-        66.22% { opacity: 1; }
-        66.44% { opacity: 1; }
-        66.67% { opacity: 1; }
-        66.89% { opacity: 1; }
-        67.11% { opacity: 1; }
-        67.33% { opacity: 1; }
-        67.56% { opacity: 1; }
-        67.78% { opacity: 1; }
-        68.00% { opacity: 1; }
-        68.22% { opacity: 1; }
-        68.44% { opacity: 1; }
-        68.67% { opacity: 1; }
-        68.89% { opacity: 1; }
-        69.11% { opacity: 1; }
-        69.33% { opacity: 1; }
-        69.56% { opacity: 1; }
-        69.78% { opacity: 1; }
-        70.00% { opacity: 1; }
-        70.22% { opacity: 0; }
-        70.44% { opacity: 0; }
-        70.67% { opacity: 0; }
-        70.89% { opacity: 0; }
-        71.11% { opacity: 0; }
-        71.33% { opacity: 0; }
-        71.56% { opacity: 0; }
-        71.78% { opacity: 0; }
-        72.00% { opacity: 0; }
-        72.22% { opacity: 1; }
-        72.44% { opacity: 1; }
-        72.67% { opacity: 1; }
-        72.89% { opacity: 1; }
-        73.11% { opacity: 1; }
-        73.33% { opacity: 1; }
-        73.56% { opacity: 1; }
-        73.78% { opacity: 1; }
-        74.00% { opacity: 1; }
-        74.22% { opacity: 1; }
-        74.44% { opacity: 1; }
-        74.67% { opacity: 1; }
-        74.89% { opacity: 1; }
-        75.11% { opacity: 1; }
-        75.33% { opacity: 1; }
-        75.56% { opacity: 1; }
-        75.78% { opacity: 1; }
-        76.00% { opacity: 1; }
-        76.22% { opacity: 1; }
-        76.44% { opacity: 1; }
-        76.67% { opacity: 1; }
-        76.89% { opacity: 1; }
-        77.11% { opacity: 1; }
-        77.33% { opacity: 1; }
-        77.56% { opacity: 1; }
-        77.78% { opacity: 1; }
-        78.00% { opacity: 1; }
-        78.22% { opacity: 1; }
-        78.44% { opacity: 1; }
-        78.67% { opacity: 1; }
-        78.89% { opacity: 1; }
-        79.11% { opacity: 1; }
-        79.33% { opacity: 1; }
-        79.56% { opacity: 1; }
-        79.78% { opacity: 1; }
-        80.00% { opacity: 1; }
-        80.22% { opacity: 1; }
-        80.44% { opacity: 1; }
-        80.67% { opacity: 1; }
-        80.89% { opacity: 1; }
-        81.11% { opacity: 1; }
-        81.33% { opacity: 1; }
-        81.56% { opacity: 1; }
-        81.78% { opacity: 1; }
-        82.00% { opacity: 0; }
-        82.22% { opacity: 0; }
-        82.44% { opacity: 0; }
-        82.67% { opacity: 0; }
-        82.89% { opacity: 0; }
-        83.11% { opacity: 0; }
-        83.33% { opacity: 0; }
-        83.56% { opacity: 0; }
-        83.78% { opacity: 1; }
-        84.00% { opacity: 1; }
-        84.22% { opacity: 1; }
-        84.44% { opacity: 1; }
-        84.67% { opacity: 1; }
-        84.89% { opacity: 1; }
-        85.11% { opacity: 1; }
-        85.33% { opacity: 1; }
-        85.56% { opacity: 1; }
-        85.78% { opacity: 1; }
-        86.00% { opacity: 1; }
-        86.22% { opacity: 1; }
-        86.44% { opacity: 1; }
-        86.67% { opacity: 1; }
-        86.89% { opacity: 0; }
-        87.11% { opacity: 0; }
-        87.33% { opacity: 0; }
-        87.56% { opacity: 0; }
-        87.78% { opacity: 0; }
-        88.00% { opacity: 0; }
-        88.22% { opacity: 0; }
-        88.44% { opacity: 0; }
-        88.67% { opacity: 0; }
-        88.89% { opacity: 0; }
-        89.11% { opacity: 0; }
-        89.33% { opacity: 0; }
-        89.56% { opacity: 0; }
-        89.78% { opacity: 0; }
-        90.00% { opacity: 0; }
-        90.22% { opacity: 0; }
-        90.44% { opacity: 0; }
-        90.67% { opacity: 0; }
-        90.89% { opacity: 0; }
-        91.11% { opacity: 0; }
-        91.33% { opacity: 0; }
-        91.56% { opacity: 0; }
-        91.78% { opacity: 0; }
-        92.00% { opacity: 0; }
-        92.22% { opacity: 0; }
-        92.44% { opacity: 0; }
-        92.67% { opacity: 0; }
-        92.89% { opacity: 0; }
-        93.11% { opacity: 0; }
-        93.33% { opacity: 0; }
-        93.56% { opacity: 0; }
-        93.78% { opacity: 0; }
-        94.00% { opacity: 0; }
-        94.22% { opacity: 0; }
-        94.44% { opacity: 0; }
-        94.67% { opacity: 0; }
-        94.89% { opacity: 0; }
-        95.11% { opacity: 0; }
-        95.33% { opacity: 0; }
-        95.56% { opacity: 0; }
-        95.78% { opacity: 0; }
-        96.00% { opacity: 0; }
-        96.22% { opacity: 0; }
-        96.44% { opacity: 0; }
-        96.67% { opacity: 0; }
-        96.89% { opacity: 0; }
-        97.11% { opacity: 0; }
-        97.33% { opacity: 0; }
-        97.56% { opacity: 0; }
-        97.78% { opacity: 0; }
-        98.00% { opacity: 0; }
-        98.22% { opacity: 0; }
-        98.44% { opacity: 0; }
-        98.67% { opacity: 0; }
-        98.89% { opacity: 0; }
-        99.11% { opacity: 0; }
-        99.33% { opacity: 0; }
-        99.56% { opacity: 0; }
-        99.78% { opacity: 0; }
-        100.00% { opacity: 0; }
-      }
-
-      /* ================= CENTER: TICKER / SUBTITLE STRIP (Y: 960 to 1100) ================= */
-      .center-strip {
-        position: absolute;
-        top: 960px;
-        left: 60px;
-        right: 60px;
-        height: 140px;
-        background: rgba(15, 23, 42, 0.95);
-        backdrop-filter: blur(16px);
-        border: 2px solid #06b6d4;
-        border-radius: 20px;
-        box-shadow: 0 10px 30px rgba(0,0,0,0.8), 0 0 20px rgba(6, 182, 212, 0.2);
-        overflow: hidden;
-        z-index: 30;
-      }
-      .sub-card {
-        position: absolute;
-        inset: 0;
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        padding: 14px 28px;
-        opacity: 0;
-      }
-      .strip-badge {
-        font-size: 16px;
-        font-weight: 900;
-        letter-spacing: 2px;
-        color: #22d3ee;
-        text-transform: uppercase;
-        margin-bottom: 4px;
-      }
-      .strip-text {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 24px;
-        font-weight: 900;
-        line-height: 1.3;
-        color: #ffffff;
-      }
-      .strip-text .hl {
-        color: #facc15;
-        text-shadow: 0 0 10px rgba(250, 204, 21, 0.4);
-      }
-
-      /* ================= BOTTOM HALF: VIDEOWALL EVIDENCE (Y: 1120 to 1660) ================= */
-      .bottom-videowall {
-        position: absolute;
-        top: 1120px;
-        left: 60px;
-        right: 60px;
-        height: 540px;
-        background: #020617;
-        border: 3px solid #1e293b;
-        border-radius: 28px;
-        overflow: hidden;
-        box-shadow: 0 20px 45px rgba(0,0,0,0.9), inset 0 0 40px rgba(0,0,0,0.8);
-      }
-
-      .videowall-screen {
-        position: absolute;
-        inset: 0;
-        padding: 40px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-        opacity: 0;
-      }
-
-      /* Screen 1: Blackwell */
-      #screen-0 {
-        background: linear-gradient(135deg, #091319 0%, #031c26 100%);
-        border: 2px solid #06b6d4;
-        border-radius: 24px;
-      }
-      /* Screen 2: Slopsquatting */
-      #screen-1 {
-        background: linear-gradient(135deg, #1a0b12 0%, #2a0b15 100%);
-        border: 2px solid #f43f5e;
-        border-radius: 24px;
-      }
-      /* Screen 3: MCP */
-      #screen-2 {
-        background: linear-gradient(135deg, #0c1427 0%, #171e3d 100%);
-        border: 2px solid #6366f1;
-        border-radius: 24px;
-      }
-      /* Screen 4: Outro */
-      #screen-3 {
-        background: linear-gradient(135deg, #022c22 0%, #064e3b 100%);
-        border: 2px solid #10b981;
-        border-radius: 24px;
-      }
-
-      /* ================= KEYFRAME ANIMATIONS (45.0s CLOSED) ================= */
-      @keyframes animCue0 {
-        0%, 24.80% { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
-        25.40%, 100% { opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }
-      }
-      @keyframes animCue1 {
-        0%, 24.80% { opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }
-        25.40%, 49.49% { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
-        50.09%, 100% { opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }
-      }
-      @keyframes animCue2 {
-        0%, 49.49% { opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }
-        50.09%, 71.89% { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
-        72.49%, 100% { opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }
-      }
-      @keyframes animCue3 {
-        0%, 71.89% { opacity: 0; transform: scale(0.97) translateY(12px); pointer-events: none; }
-        72.49%, 100% { opacity: 1; transform: scale(1) translateY(0); pointer-events: auto; }
-      }
-
-      #screen-0, #sub-card-0 { animation: animCue0 45s linear forwards; }
-      #screen-1, #sub-card-1 { animation: animCue1 45s linear forwards; }
-      #screen-2, #sub-card-2 { animation: animCue2 45s linear forwards; }
-      #screen-3, #sub-card-3 { animation: animCue3 45s linear forwards; }
-
-      .vw-tag {
-        display: inline-block;
-        padding: 8px 18px;
-        font-size: 16px;
-        font-weight: 900;
-        letter-spacing: 2px;
-        border-radius: 8px;
-        text-transform: uppercase;
-        width: fit-content;
-      }
-      .vw-headline {
-        font-size: 38px;
-        font-weight: 900;
-        line-height: 1.2;
-        margin: 12px 0;
-      }
-      .vw-card-box {
-        background: rgba(0,0,0,0.5);
-        border: 1px solid rgba(255,255,255,0.12);
-        padding: 20px;
-        border-radius: 16px;
-        font-family: 'JetBrains Mono', monospace;
-        font-size: 20px;
-        line-height: 1.4;
-      }
-
-      /* Footer Omnichannel: Bottom 1690px */
-      .footer-bar {
-        position: absolute;
-        bottom: 150px;
-        left: 60px;
-        right: 60px;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 14px 28px;
-        background: rgba(15, 23, 42, 0.85);
-        border-radius: 16px;
-        border: 1px solid rgba(255,255,255,0.1);
-      }
-      .footer-brand {
-        font-weight: 900;
-        font-size: 22px;
-        color: #ffffff;
-      }
-      .footer-spotify {
-        color: #10b981;
-        font-weight: 800;
-        font-size: 20px;
-        letter-spacing: 1px;
-      }
+      #sub-14 { animation: subK14 270.91s linear forwards; }
     </style>
   </head>
   <body>
-    <div id="scene-root" data-composition-id="scene" data-width="1080" data-height="1920" style="position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden;">
-      <div class="bg-grid"></div>
-
-      <!-- Header -->
-      <div class="header-bar">
-        <div class="brand-badge">
-          <span style="font-size: 28px;">⚡</span>
-          <div class="brand-name">noti<span>sIA</span>s</div>
-        </div>
-        <div class="live-tag">
-          <div class="live-dot"></div>
-          <span>FLASH DIARIO</span>
-        </div>
+    <div id="scene-root" data-composition-id="scene" data-width="1080" data-height="1920" style="position: relative; width: 1080px; height: 1920px;">
+      <div class="header">
+        <div class="badge">🌙 sIA RELATOS #01</div>
+        <div style="color:#94a3b8; font-weight:700; font-size:20px;">r/LetsNotMeet</div>
       </div>
-
-      <!-- Top Half: Studio with Kai (16-bit Pixel Art) -->
-      <div class="top-studio">
-        <div class="studio-halo"></div>
-        <div class="kai-stage">
-          <img id="kai-img" class="kai-avatar" src="../assets/kai_upscaled.png" alt="Kai" />
-          <div class="kai-mouth-open"></div>
-        </div>
-        <div class="studio-desk">
-          <div class="desk-label">CONDUCTORA • KAI</div>
-          <div class="desk-channel">sIA PODCAST</div>
-        </div>
+      <div class="title-box">
+        <div class="ep-title">El Hombre Sonriente</div>
       </div>
-
-      <!-- Center Strip: Dynamic Subtitles (4 Cues) -->
-      <div class="center-strip">
-        <div id="sub-card-0" class="sub-card">
-          <div class="strip-badge">01 • HARDWARE & CLOUD</div>
-          <div class="strip-text">¡Arrancamos con las <span class="hl">notisIAs</span> de hoy! En Hardware: los racks Blackwell de NVIDIA consumen 130 kW...</div>
-        </div>
-        <div id="sub-card-1" class="sub-card">
-          <div class="strip-badge">02 • CIBERSEGURIDAD</div>
-          <div class="strip-text">En Ciberseguridad: estalla el <span class="hl">Slopsquatting</span>. Librerías falsas que la IA alucina durante el Vibe Coding...</div>
-        </div>
-        <div id="sub-card-2" class="sub-card">
-          <div class="strip-badge">03 • ARQUITECTURA & AGENTES</div>
-          <div class="strip-text">Y en Arquitectura: Anthropic donó el <span class="hl">protocolo MCP</span> a la Linux Foundation. El estándar ya adoptado por OpenAI y Google...</div>
-        </div>
-        <div id="sub-card-3" class="sub-card">
-          <div class="strip-badge">DISPONIBLE EN SPOTIFY</div>
-          <div class="strip-text">El análisis a fondo de estas <span class="hl">notisIAs</span> está en Spotify y en <span class="hl">escucha-sia.github.io</span>...</div>
-        </div>
+      <div class="stage">
+        <div id="sc-0" class="sc-layer"><div class="sc-icon">🌆</div><div class="sc-label">02:00 AM • Avenida Vacía</div></div>
+        <div id="sc-1" class="sc-layer"><div class="sc-icon">🕺</div><div class="sc-label">La Silueta Bailando</div></div>
+        <div id="sc-2" class="sc-layer"><div class="sc-icon">😶</div><div class="sc-label">La Sonrisa Imposible</div></div>
+        <div id="sc-3" class="sc-layer"><div class="sc-icon">🏃</div><div class="sc-label">La Persecución</div></div>
+        <div id="sc-4" class="sc-layer"><div class="sc-icon">🏪</div><div class="sc-label">Tienda 24 Horas</div></div>
       </div>
-
-      <!-- Bottom Half: Videowall Evidence Screens -->
-      <div class="bottom-videowall">
-        <!-- Screen 0: Blackwell -->
-        <div id="screen-0" class="videowall-screen">
-          <div>
-            <div class="vw-tag" style="background: #0891b2; color: #fff;">NVIDIA NVL72 • CRISIS TÉRMICA</div>
-            <div class="vw-headline">130,000 Watts por Rack: El Aire ya no Enfría</div>
-          </div>
-          <div class="vw-card-box" style="border-left: 5px solid #06b6d4;">
-            ⚡ Consumo récord: 130 kW por rack<br/>
-            ❄️ Transición: Direct-to-Chip Liquid Cooling<br/>
-            ⚠️ Riesgo: Fugas de fluido a 100% de carga
-          </div>
-        </div>
-
-        <!-- Screen 1: Slopsquatting -->
-        <div id="screen-1" class="videowall-screen">
-          <div>
-            <div class="vw-tag" style="background: #be123c; color: #fff;">CIBERSEGURIDAD • VIBE CODING</div>
-            <div class="vw-headline">Slopsquatting: El Veneno de las Alucinaciones</div>
-          </div>
-          <div class="vw-card-box" style="border-left: 5px solid #f43f5e;">
-            🚨 Vector: Paquetes npm/PyPI inexistentes<br/>
-            🎯 Blanco: Desarrolladores en Cursor sin auditar<br/>
-            🛡️ Solución: Guardrails y Zero Trust
-          </div>
-        </div>
-
-        <!-- Screen 2: MCP -->
-        <div id="screen-2" class="videowall-screen">
-          <div>
-            <div class="vw-tag" style="background: #4338ca; color: #fff;">ESTÁNDAR ABIERTO • LINUX FOUNDATION</div>
-            <div class="vw-headline">Model Context Protocol: La Muerte del Caos</div>
-          </div>
-          <div class="vw-card-box" style="border-left: 5px solid #6366f1;">
-            🔌 Arquitectura: Conector universal N+M<br/>
-            🤝 Adopción: Anthropic, OpenAI, Google<br/>
-            🧠 Paradigma: Single-Brain + Modular Tools
-          </div>
-        </div>
-
-        <!-- Screen 3: Outro -->
-        <div id="screen-3" class="videowall-screen">
-          <div>
-            <div class="vw-tag" style="background: #047857; color: #fff;">EPISODIO COMPLETO • SPOTIFY</div>
-            <div class="vw-headline">Escucha el Debate sin Filtro en sIA Podcast</div>
-          </div>
-          <div class="vw-card-box" style="border-left: 5px solid #10b981;">
-            🎧 Disponible en Spotify Archivos Locales<br/>
-            📖 Revista digital: escucha-sia.github.io<br/>
-            🚀 Suscríbete para las notisIAs diarias
-          </div>
-        </div>
+      <div class="sub-box">
+        <div id="sub-0" class="sub-line">Bienvenidos a sIA Relatos. Historias reales de madrugada nacidas en Reddit: El Hombre Sonriente.</div>
+        <div id="sub-1" class="sub-line">Hace cinco años salí a caminar cerca de las dos de la mañana bajo lámparas de sodio color naranja enfermizo.</div>
+        <div id="sub-2" class="sub-line">La calle estaba completamente muerta. Solo el zumbido eléctrico de los postes y mis pasos en la banqueta.</div>
+        <div id="sub-3" class="sub-line">Al doblar una esquina, a cien metros, vi una silueta saliendo de un callejón lateral.</div>
+        <div id="sub-4" class="sub-line">Un hombre alto con traje antiguo demasiado holgado. No caminaba: estaba bailando con piruetas torpes.</div>
+        <div id="sub-5" class="sub-line">Me detuve bajo un poste, crucé la avenida vacía y seguí por la acera contraria sin quitarle el ojo.</div>
+        <div id="sub-6" class="sub-line">Al llegar a su altura, se detuvo en seco. Quedó inmóvil de espaldas... y giró solo la cabeza sobre su hombro.</div>
+        <div id="sub-7" class="sub-line">Ojos abiertos sin parpadear. Y una sonrisa enorme, antinatural, que le partía el rostro de oreja a oreja.</div>
+        <div id="sub-8" class="sub-line">Apresuré el paso con un nudo en el estómago. Cuando volví a mirar, ya no estaba en la otra acera.</div>
+        <div id="sub-9" class="sub-line">Venía cruzando en línea recta hacia mí, dando zancadas largas con la cabeza echada hacia atrás.</div>
+        <div id="sub-10" class="sub-line">Caminé lo más rápido posible sin correr. Escuché sus zapatos golpear el asfalto detrás de mí, cada vez más cerca.</div>
+        <div id="sub-11" class="sub-line">Doblé la esquina y corrí dos cuadras hasta una tienda abierta las veinticuatro horas. Entré jadeando.</div>
+        <div id="sub-12" class="sub-line">El hombre quedó parado en la esquina de enfrente, bajo el poste naranja, mirándome a través del cristal.</div>
+        <div id="sub-13" class="sub-line">Levantó los brazos saludando a la nada y se perdió bailando en la oscuridad. Nunca volví a caminar de noche.</div>
+        <div id="sub-14" class="sub-line">Esto fue sIA Relatos. Suscríbete en Spotify y cuéntanos en TikTok qué habrías hecho tú.</div>
       </div>
-
-      <!-- Footer -->
-      <div class="footer-bar">
-        <div class="footer-brand">sIA Podcast • México</div>
-        <div class="footer-spotify">DISPONIBLE EN SPOTIFY 🟢</div>
+      <div class="footer">
+        <span>sIA Podcast • Relatos de Madrugada</span>
+        <span style="color:#10b981;">SPOTIFY & TIKTOK</span>
       </div>
     </div>
   </body>

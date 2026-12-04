@@ -1,0 +1,22 @@
+# Playbook Canónico: notisIAs Split-Screen (45s)
+format: split_screen_9_16
+resolution: 1080x1920
+duration_seconds: 45.0
+audio:
+  voice: es-US-PalomaNeural
+  rate: "+8%"
+  pitch: "+6Hz"
+  loudness_lufs: -16
+  bgm: assets/audio_library/music_isolated_tension.mp3
+  bgm_volume: 0.030
+avatar:
+  name: Kai
+  asset: sia_tiktok_batch_engine/assets/kai_90s.png
+  lip_sync: rms_envelope_100ms
+  head_hand_motion: rms_proportional_100ms
+subtitles:
+  mode: karaoke_word_by_word
+  highlight_color: "#facc15"
+videowall:
+  cues: 4
+  sync_source: ffprobe_chunk_duration
