@@ -3,158 +3,145 @@
   <head>
     <meta charset="UTF-8" />
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@800;900&family=Space+Grotesk:wght@600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&family=JetBrains+Mono:wght@700;800&display=swap');
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { width: 1080px; height: 1920px; background: #05060a; color: #f8fafc; font-family: 'Space Grotesk', sans-serif; overflow: hidden; }
-      .header { position: absolute; top: 160px; left: 60px; right: 60px; display: flex; justify-content: space-between; align-items: center; z-index: 20; }
-      .badge { background: rgba(249, 115, 22, 0.15); border: 2px solid #f97316; color: #fb923c; padding: 10px 22px; border-radius: 999px; font-weight: 900; font-size: 22px; letter-spacing: 2px; }
-      .title-box { position: absolute; top: 250px; left: 60px; right: 60px; z-index: 20; }
-      .ep-title { font-family: 'Montserrat', sans-serif; font-size: 52px; font-weight: 900; line-height: 1.1; color: #ffffff; text-shadow: 0 4px 24px rgba(249, 115, 22, 0.45); }
-      .stage { position: absolute; top: 410px; left: 60px; right: 60px; height: 760px; border-radius: 28px; border: 2px solid rgba(249, 115, 22, 0.35); background: radial-gradient(circle at 50% 25%, #2a1205 0%, #05060a 75%); overflow: hidden; }
-      .sc-layer { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 48px; text-align: center; opacity: 0; }
-      .sc-icon { font-size: 140px; margin-bottom: 24px; filter: drop-shadow(0 0 30px rgba(249,115,22,0.5)); }
-      .sc-label { font-size: 28px; font-weight: 800; color: #fdba74; letter-spacing: 3px; text-transform: uppercase; }
-      .sub-box { position: absolute; top: 1210px; left: 60px; right: 60px; height: 240px; background: rgba(15, 23, 42, 0.9); border: 2px solid #334155; border-radius: 24px; display: flex; align-items: center; justify-content: center; padding: 28px 36px; overflow: hidden; }
-      .sub-line { position: absolute; left: 36px; right: 36px; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 32px; font-weight: 800; line-height: 1.35; color: #ffffff; opacity: 0; }
-      .footer { position: absolute; bottom: 180px; left: 60px; right: 60px; display: flex; justify-content: space-between; font-size: 22px; color: #94a3b8; font-weight: 700; }
-      @keyframes scK0 { 0%, 20.35% { opacity: 1; } 20.55%, 100% { opacity: 0; } }
-      #sc-0 { animation: scK0 270.91s linear forwards; }
-      @keyframes scK1 { 0%, 20.35% { opacity: 0; } 20.55%, 41.53% { opacity: 1; } 41.73%, 100% { opacity: 0; } }
-      #sc-1 { animation: scK1 270.91s linear forwards; }
-      @keyframes scK2 { 0%, 41.53% { opacity: 0; } 41.73%, 55.64% { opacity: 1; } 55.84%, 100% { opacity: 0; } }
-      #sc-2 { animation: scK2 270.91s linear forwards; }
-      @keyframes scK3 { 0%, 55.64% { opacity: 0; } 55.84%, 74.96% { opacity: 1; } 75.16%, 100% { opacity: 0; } }
-      #sc-3 { animation: scK3 270.91s linear forwards; }
-      @keyframes scK4 { 0%, 74.96% { opacity: 0; } 75.16%, 100% { opacity: 1; } }
-      #sc-4 { animation: scK4 270.91s linear forwards; }
-      @keyframes subK0 {
-        0%, 0.00% { opacity: 0; transform: translateY(10px); }
-        0.00%, 5.55% { opacity: 1; transform: translateY(0); }
-        5.60%, 100% { opacity: 0; transform: translateY(-10px); }
+      body { width: 1080px; height: 1920px; background: #030408; color: #ffffff; font-family: 'Space Grotesk', sans-serif; overflow: hidden; }
+      .bg-img { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; opacity: 0; }
+      .vignette { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(3,4,8,0.65) 0%, rgba(3,4,8,0.1) 45%, rgba(3,4,8,0.85) 100%); z-index: 5; }
+      .diag-layer { position: absolute; top: 180px; left: 60px; right: 60px; display: flex; flex-direction: column; align-items: center; gap: 22px; z-index: 15; opacity: 0; }
+      .diag-tag { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 800; padding: 10px 24px; border-radius: 999px; border: 2px solid #38bdf8; background: rgba(2, 132, 199, 0.35); letter-spacing: 2px; }
+      .diag-flow { display: flex; align-items: center; justify-content: center; gap: 18px; width: 100%; margin-top: 10px; }
+      .diag-box { background: rgba(15, 23, 42, 0.90); border: 2px solid #ffffff; border-radius: 16px; padding: 18px 24px; font-family: 'JetBrains Mono', monospace; font-size: 24px; font-weight: 800; text-align: center; min-width: 240px; }
+      .diag-arrow { font-size: 36px; font-weight: 900; color: #facc15; }
+      .sub-bar { position: absolute; bottom: 290px; left: 70px; right: 70px; min-height: 140px; background: rgba(6, 8, 14, 0.92); border: 1px solid rgba(56, 189, 248, 0.35); border-radius: 16px; display: flex; align-items: center; justify-content: center; padding: 24px 32px; z-index: 20; }
+      .sub-line { position: absolute; left: 32px; right: 32px; text-align: center; font-size: 30px; font-weight: 700; line-height: 1.35; color: #ffffff; opacity: 0; }
+      @keyframes bgK0 {
+        0%, 0.00% { opacity: 0; transform: scale(1.0); }
+        0.00% { opacity: 1; transform: scale(1.02); }
+        20.80% { opacity: 1; transform: scale(1.10); }
+        20.90%, 100% { opacity: 0; transform: scale(1.12); }
       }
-      #sub-0 { animation: subK0 270.91s linear forwards; }
-      @keyframes subK1 {
-        0%, 5.50% { opacity: 0; transform: translateY(10px); }
-        5.55%, 15.19% { opacity: 1; transform: translateY(0); }
-        15.24%, 100% { opacity: 0; transform: translateY(-10px); }
+      #bg-0 { animation: bgK0 30.00s linear forwards; }
+      @keyframes bgK1 {
+        0%, 20.70% { opacity: 0; transform: scale(1.0); }
+        20.80% { opacity: 1; transform: scale(1.02); }
+        44.80% { opacity: 1; transform: scale(1.10); }
+        44.90%, 100% { opacity: 0; transform: scale(1.12); }
       }
-      #sub-1 { animation: subK1 270.91s linear forwards; }
-      @keyframes subK2 {
-        0%, 15.14% { opacity: 0; transform: translateY(10px); }
-        15.19%, 20.35% { opacity: 1; transform: translateY(0); }
-        20.40%, 100% { opacity: 0; transform: translateY(-10px); }
+      #bg-1 { animation: bgK1 30.00s linear forwards; }
+      @keyframes bgK2 {
+        0%, 44.70% { opacity: 0; transform: scale(1.0); }
+        44.80% { opacity: 1; transform: scale(1.02); }
+        66.24% { opacity: 1; transform: scale(1.10); }
+        66.34%, 100% { opacity: 0; transform: scale(1.12); }
       }
-      #sub-2 { animation: subK2 270.91s linear forwards; }
-      @keyframes subK3 {
-        0%, 20.30% { opacity: 0; transform: translateY(10px); }
-        20.35%, 26.96% { opacity: 1; transform: translateY(0); }
-        27.01%, 100% { opacity: 0; transform: translateY(-10px); }
+      #bg-2 { animation: bgK2 30.00s linear forwards; }
+      @keyframes bgK3 {
+        0%, 66.14% { opacity: 0; transform: scale(1.0); }
+        66.24% { opacity: 1; transform: scale(1.02); }
+        92.96% { opacity: 1; transform: scale(1.10); }
+        93.06%, 100% { opacity: 0; transform: scale(1.12); }
       }
-      #sub-3 { animation: subK3 270.91s linear forwards; }
-      @keyframes subK4 {
-        0%, 26.91% { opacity: 0; transform: translateY(10px); }
-        26.96%, 34.66% { opacity: 1; transform: translateY(0); }
-        34.71%, 100% { opacity: 0; transform: translateY(-10px); }
+      #bg-3 { animation: bgK3 30.00s linear forwards; }
+      @keyframes subT0 {
+        0%, 0.00% { opacity: 0; }
+        0.00%, 20.80% { opacity: 1; }
+        20.90%, 100% { opacity: 0; }
       }
-      #sub-4 { animation: subK4 270.91s linear forwards; }
-      @keyframes subK5 {
-        0%, 34.61% { opacity: 0; transform: translateY(10px); }
-        34.66%, 41.53% { opacity: 1; transform: translateY(0); }
-        41.58%, 100% { opacity: 0; transform: translateY(-10px); }
+      #sub-0 { animation: subT0 30.00s linear forwards; }
+      @keyframes subT1 {
+        0%, 20.70% { opacity: 0; }
+        20.80%, 44.80% { opacity: 1; }
+        44.90%, 100% { opacity: 0; }
       }
-      #sub-5 { animation: subK5 270.91s linear forwards; }
-      @keyframes subK6 {
-        0%, 41.48% { opacity: 0; transform: translateY(10px); }
-        41.53%, 49.16% { opacity: 1; transform: translateY(0); }
-        49.21%, 100% { opacity: 0; transform: translateY(-10px); }
+      #sub-1 { animation: subT1 30.00s linear forwards; }
+      @keyframes subT2 {
+        0%, 44.70% { opacity: 0; }
+        44.80%, 66.24% { opacity: 1; }
+        66.34%, 100% { opacity: 0; }
       }
-      #sub-6 { animation: subK6 270.91s linear forwards; }
-      @keyframes subK7 {
-        0%, 49.11% { opacity: 0; transform: translateY(10px); }
-        49.16%, 55.64% { opacity: 1; transform: translateY(0); }
-        55.69%, 100% { opacity: 0; transform: translateY(-10px); }
+      #sub-2 { animation: subT2 30.00s linear forwards; }
+      @keyframes subT3 {
+        0%, 66.14% { opacity: 0; }
+        66.24%, 92.96% { opacity: 1; }
+        93.06%, 100% { opacity: 0; }
       }
-      #sub-7 { animation: subK7 270.91s linear forwards; }
-      @keyframes subK8 {
-        0%, 55.59% { opacity: 0; transform: translateY(10px); }
-        55.64%, 61.92% { opacity: 1; transform: translateY(0); }
-        61.97%, 100% { opacity: 0; transform: translateY(-10px); }
+      #sub-3 { animation: subT3 30.00s linear forwards; }
+      @keyframes diagK0 {
+        0%, 0.00% { opacity: 0; transform: translateY(16px); }
+        0.00%, 20.80% { opacity: 1; transform: translateY(0); }
+        20.90%, 100% { opacity: 0; transform: translateY(-16px); }
       }
-      #sub-8 { animation: subK8 270.91s linear forwards; }
-      @keyframes subK9 {
-        0%, 61.87% { opacity: 0; transform: translateY(10px); }
-        61.92%, 68.45% { opacity: 1; transform: translateY(0); }
-        68.50%, 100% { opacity: 0; transform: translateY(-10px); }
+      #diag-0 { animation: diagK0 30.00s linear forwards; }
+      @keyframes diagK1 {
+        0%, 20.70% { opacity: 0; transform: translateY(16px); }
+        20.80%, 44.80% { opacity: 1; transform: translateY(0); }
+        44.90%, 100% { opacity: 0; transform: translateY(-16px); }
       }
-      #sub-9 { animation: subK9 270.91s linear forwards; }
-      @keyframes subK10 {
-        0%, 68.40% { opacity: 0; transform: translateY(10px); }
-        68.45%, 74.96% { opacity: 1; transform: translateY(0); }
-        75.01%, 100% { opacity: 0; transform: translateY(-10px); }
+      #diag-1 { animation: diagK1 30.00s linear forwards; }
+      @keyframes diagK2 {
+        0%, 44.70% { opacity: 0; transform: translateY(16px); }
+        44.80%, 66.24% { opacity: 1; transform: translateY(0); }
+        66.34%, 100% { opacity: 0; transform: translateY(-16px); }
       }
-      #sub-10 { animation: subK10 270.91s linear forwards; }
-      @keyframes subK11 {
-        0%, 74.91% { opacity: 0; transform: translateY(10px); }
-        74.96%, 81.66% { opacity: 1; transform: translateY(0); }
-        81.71%, 100% { opacity: 0; transform: translateY(-10px); }
+      #diag-2 { animation: diagK2 30.00s linear forwards; }
+      @keyframes diagK3 {
+        0%, 66.14% { opacity: 0; transform: translateY(16px); }
+        66.24%, 92.96% { opacity: 1; transform: translateY(0); }
+        93.06%, 100% { opacity: 0; transform: translateY(-16px); }
       }
-      #sub-11 { animation: subK11 270.91s linear forwards; }
-      @keyframes subK12 {
-        0%, 81.61% { opacity: 0; transform: translateY(10px); }
-        81.66%, 88.78% { opacity: 1; transform: translateY(0); }
-        88.83%, 100% { opacity: 0; transform: translateY(-10px); }
-      }
-      #sub-12 { animation: subK12 270.91s linear forwards; }
-      @keyframes subK13 {
-        0%, 88.73% { opacity: 0; transform: translateY(10px); }
-        88.78%, 94.85% { opacity: 1; transform: translateY(0); }
-        94.90%, 100% { opacity: 0; transform: translateY(-10px); }
-      }
-      #sub-13 { animation: subK13 270.91s linear forwards; }
-      @keyframes subK14 {
-        0%, 94.80% { opacity: 0; transform: translateY(10px); }
-        94.85%, 100.00% { opacity: 1; transform: translateY(0); }
-        100.00%, 100% { opacity: 0; transform: translateY(-10px); }
-      }
-      #sub-14 { animation: subK14 270.91s linear forwards; }
+      #diag-3 { animation: diagK3 30.00s linear forwards; }
     </style>
   </head>
   <body>
     <div id="scene-root" data-composition-id="scene" data-width="1080" data-height="1920" style="position: relative; width: 1080px; height: 1920px;">
-      <div class="header">
-        <div class="badge">🌙 sIA RELATOS #01</div>
-        <div style="color:#94a3b8; font-weight:700; font-size:20px;">r/LetsNotMeet</div>
+      <img id="bg-0" class="bg-img" src="../assets/crypto_1.jpg" />
+      <img id="bg-1" class="bg-img" src="../assets/crypto_2.jpg" />
+      <img id="bg-2" class="bg-img" src="../assets/crypto_3.jpg" />
+      <img id="bg-3" class="bg-img" src="../assets/crypto_4.jpg" />
+      <div class="vignette"></div>
+
+      <div id="diag-0" class="diag-layer">
+        <div class="diag-tag">01 • AMENAZA GLOBAL</div>
+        <div class="diag-flow">
+          <div class="diag-box" style="border-color:#38bdf8;">🌐 INTERNET</div>
+          <div class="diag-arrow">⚡▶</div>
+          <div class="diag-box" style="border-color:#ef4444; color:#fca5a5;">IA + CUÁNTICA</div>
+        </div>
       </div>
-      <div class="title-box">
-        <div class="ep-title">El Hombre Sonriente</div>
+
+      <div id="diag-1" class="diag-layer">
+        <div class="diag-tag" style="border-color:#facc15; color:#facc15;">02 • CRIPTOGRAFÍA ACTUAL (RSA)</div>
+        <div class="diag-flow">
+          <div class="diag-box" style="border-color:#facc15;">🏦 TU BANCO</div>
+          <div class="diag-arrow">🔑▶</div>
+          <div class="diag-box">NÚMEROS PRIMOS<br/><span style="font-size:18px; color:#94a3b8;">(Siglos en PC normal)</span></div>
+        </div>
       </div>
-      <div class="stage">
-        <div id="sc-0" class="sc-layer"><div class="sc-icon">🌆</div><div class="sc-label">02:00 AM • Avenida Vacía</div></div>
-        <div id="sc-1" class="sc-layer"><div class="sc-icon">🕺</div><div class="sc-label">La Silueta Bailando</div></div>
-        <div id="sc-2" class="sc-layer"><div class="sc-icon">😶</div><div class="sc-label">La Sonrisa Imposible</div></div>
-        <div id="sc-3" class="sc-layer"><div class="sc-icon">🏃</div><div class="sc-label">La Persecución</div></div>
-        <div id="sc-4" class="sc-layer"><div class="sc-icon">🏪</div><div class="sc-label">Tienda 24 Horas</div></div>
+
+      <div id="diag-2" class="diag-layer">
+        <div class="diag-tag" style="border-color:#ef4444; color:#fca5a5;">03 • RUPTURA CUÁNTICA</div>
+        <div class="diag-flow">
+          <div class="diag-box" style="border-color:#ef4444;">⚛️ CÚBITS</div>
+          <div class="diag-arrow" style="color:#ef4444;">💥▶</div>
+          <div class="diag-box" style="border-color:#ef4444; color:#fca5a5;">CANDADO ROTO<br/><span style="font-size:18px;">(En solo horas)</span></div>
+        </div>
       </div>
-      <div class="sub-box">
-        <div id="sub-0" class="sub-line">Bienvenidos a sIA Relatos. Historias reales de madrugada nacidas en Reddit: El Hombre Sonriente.</div>
-        <div id="sub-1" class="sub-line">Hace cinco años salí a caminar cerca de las dos de la mañana bajo lámparas de sodio color naranja enfermizo.</div>
-        <div id="sub-2" class="sub-line">La calle estaba completamente muerta. Solo el zumbido eléctrico de los postes y mis pasos en la banqueta.</div>
-        <div id="sub-3" class="sub-line">Al doblar una esquina, a cien metros, vi una silueta saliendo de un callejón lateral.</div>
-        <div id="sub-4" class="sub-line">Un hombre alto con traje antiguo demasiado holgado. No caminaba: estaba bailando con piruetas torpes.</div>
-        <div id="sub-5" class="sub-line">Me detuve bajo un poste, crucé la avenida vacía y seguí por la acera contraria sin quitarle el ojo.</div>
-        <div id="sub-6" class="sub-line">Al llegar a su altura, se detuvo en seco. Quedó inmóvil de espaldas... y giró solo la cabeza sobre su hombro.</div>
-        <div id="sub-7" class="sub-line">Ojos abiertos sin parpadear. Y una sonrisa enorme, antinatural, que le partía el rostro de oreja a oreja.</div>
-        <div id="sub-8" class="sub-line">Apresuré el paso con un nudo en el estómago. Cuando volví a mirar, ya no estaba en la otra acera.</div>
-        <div id="sub-9" class="sub-line">Venía cruzando en línea recta hacia mí, dando zancadas largas con la cabeza echada hacia atrás.</div>
-        <div id="sub-10" class="sub-line">Caminé lo más rápido posible sin correr. Escuché sus zapatos golpear el asfalto detrás de mí, cada vez más cerca.</div>
-        <div id="sub-11" class="sub-line">Doblé la esquina y corrí dos cuadras hasta una tienda abierta las veinticuatro horas. Entré jadeando.</div>
-        <div id="sub-12" class="sub-line">El hombre quedó parado en la esquina de enfrente, bajo el poste naranja, mirándome a través del cristal.</div>
-        <div id="sub-13" class="sub-line">Levantó los brazos saludando a la nada y se perdió bailando en la oscuridad. Nunca volví a caminar de noche.</div>
-        <div id="sub-14" class="sub-line">Esto fue sIA Relatos. Suscríbete en Spotify y cuéntanos en TikTok qué habrías hecho tú.</div>
+
+      <div id="diag-3" class="diag-layer">
+        <div class="diag-tag" style="border-color:#10b981; color:#34d399;">04 • SOLUCIÓN POST-CUÁNTICA</div>
+        <div class="diag-flow">
+          <div class="diag-box" style="border-color:#10b981;">🧊 REDES LATTICE</div>
+          <div class="diag-arrow" style="color:#10b981;">🛡️▶</div>
+          <div class="diag-box" style="border-color:#10b981; color:#34d399;">LLAVE SEGURA<br/><span style="font-size:18px;">(N-Dimensiones)</span></div>
+        </div>
       </div>
-      <div class="footer">
-        <span>sIA Podcast • Relatos de Madrugada</span>
-        <span style="color:#10b981;">SPOTIFY & TIKTOK</span>
+
+      <div class="sub-bar">
+        <div id="sub-0" class="sub-line">La inteligencia artificial y la computación cuántica están a punto de poner a prueba la seguridad de internet.</div>
+        <div id="sub-1" class="sub-line">Hoy tus cuentas bancarias dependen de números primos gigantes que una computadora normal tardaría siglos en factorizar.</div>
+        <div id="sub-2" class="sub-line">Pero un procesador cuántico con suficientes cúbits puede romper ese candado matemático en cuestión de horas.</div>
+        <div id="sub-3" class="sub-line">La respuesta ya existe: criptografía post-cuántica basada en redes geométricas de múltiples dimensiones imposibles de predecir.</div>
       </div>
     </div>
   </body>
