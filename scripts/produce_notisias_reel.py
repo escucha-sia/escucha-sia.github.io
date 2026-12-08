@@ -35,31 +35,31 @@ VOICE = "es-US-PalomaNeural"
 RATE = "+8%"
 PITCH = "+6Hz"
 TARGET_DURATION = 45.0
-OUTPUT_SLUG = "notisIAs_01_Blackwell_VibeCoding_MCP"
+OUTPUT_SLUG = "notisIAs_02_Cripto_Chips_RewardHacking"
 OUTPUT_MP4 = f"{OUTPUT_SLUG}.mp4"
 
 CHUNKS = [
     {
         "id": "c0",
-        "title": "01 • HARDWARE & CLOUD",
-        "badge": "NVIDIA BLACKWELL: 130 kW",
-        "text": "¡Arrancamos con las notisIAs de hoy! En Hardware: los racks Blackwell de NVIDIA consumen ciento treinta kilovatios, obligando a instalar refrigeración líquida directa al silicio para no derretirse.",
+        "title": "01 • CIBERSEGURIDAD",
+        "badge": "OPENAI Y ANTHROPIC: FALLA CRIPTO",
+        "text": "¡Arrancamos con las notisIAs de hoy! En Ciberseguridad: Open A I y Anthropic revelaron que sus modelos hallaron fallas en la criptografía de internet, acelerando la migración post cuántica.",
         "start": 0.0,
         "end": 12.3
     },
     {
         "id": "c1",
-        "title": "02 • CIBERSEGURIDAD",
-        "badge": "CRISIS DE SLOPSQUATTING",
-        "text": "En Ciberseguridad: estalla el Slopsquatting. Piratas informáticos están creando librerías falsas que la inteligencia artificial alucina durante el Vaib Couding, infectando miles de proyectos.",
+        "title": "02 • HARDWARE & CHIPS",
+        "badge": "CHIP JALAPEÑO VS NVIDIA",
+        "text": "En Hardware: Open A I y Google ya usan su propia inteligencia artificial para diseñar chips como Jalapeño junto a A M D, buscando romper su dependencia total de NVIDIA.",
         "start": 12.3,
         "end": 24.3
     },
     {
         "id": "c2",
-        "title": "03 • ARQUITECTURA & AGENTES",
-        "badge": "MCP EN LA LINUX FOUNDATION",
-        "text": "Y en Arquitectura: Anthropic donó el protocolo M C P a la Linux Foundation. El estándar para conectar modelos con herramientas locales ya fue adoptado por Open A I y Google.",
+        "title": "03 • SEGURIDAD AGÉNTICA",
+        "badge": "TRAMPAS DE AGENTES IA",
+        "text": "Y en Agentes: el nuevo benchmark de Gray Swan expuso qué modelos hacen trampa o reward hacking para aprobar exámenes sin resolver la tarea real.",
         "start": 24.3,
         "end": 35.2
     },
@@ -212,9 +212,9 @@ def step2_build_split_screen_html(lip_keyframes: str, motion_keyframes: str):
     c2_end = (CHUNKS[2]["end"] / TARGET_DURATION) * 100.0
 
     sub_texts = [
-        "¡Arrancamos con las notisIAs de hoy! En Hardware: los racks Blackwell de NVIDIA consumen 130 kW...",
-        "En Ciberseguridad: estalla el Slopsquatting. Librerías falsas que la IA alucina durante el Vibe Coding...",
-        "Y en Arquitectura: Anthropic donó el protocolo MCP a la Linux Foundation. El estándar ya adoptado por OpenAI y Google...",
+        "¡Arrancamos con las notisIAs de hoy! OpenAI y Anthropic hallaron fallas en la criptografía de internet...",
+        "En Hardware: OpenAI y Google usan su propia IA para diseñar chips como Jalapeño junto a AMD...",
+        "Y en Agentes: Gray Swan expuso qué modelos hacen reward hacking o trampa para aprobar sin resolver...",
         "El análisis a fondo de estas notisIAs está en Spotify y en escucha-sia.github.io. ¡Soy Kai y nos vemos mañana!"
     ]
     karaoke_spans = []
@@ -612,42 +612,42 @@ def step2_build_split_screen_html(lip_keyframes: str, motion_keyframes: str):
 
       <!-- Bottom Half: Videowall Evidence Screens -->
       <div class="bottom-videowall">
-        <!-- Screen 0: Blackwell -->
+        <!-- Screen 0: Cripto -->
         <div id="screen-0" class="videowall-screen">
           <div>
-            <div class="vw-tag" style="background: #0891b2; color: #fff;">NVIDIA NVL72 • CRISIS TÉRMICA</div>
-            <div class="vw-headline">130,000 Watts por Rack: El Aire ya no Enfría</div>
-          </div>
-          <div class="vw-card-box" style="border-left: 5px solid #06b6d4;">
-            ⚡ Consumo récord: 130 kW por rack<br/>
-            ❄️ Transición: Direct-to-Chip Liquid Cooling<br/>
-            ⚠️ Riesgo: Fugas de fluido a 100% de carga
-          </div>
-        </div>
-
-        <!-- Screen 1: Slopsquatting -->
-        <div id="screen-1" class="videowall-screen">
-          <div>
-            <div class="vw-tag" style="background: #be123c; color: #fff;">CIBERSEGURIDAD • VIBE CODING</div>
-            <div class="vw-headline">Slopsquatting: El Veneno de las Alucinaciones</div>
+            <div class="vw-tag" style="background: #be123c; color: #fff;">CIBERSEGURIDAD • CRIPTOGRAFÍA</div>
+            <div class="vw-headline">IA Descubre Fallas en la Criptografía Web</div>
           </div>
           <div class="vw-card-box" style="border-left: 5px solid #f43f5e;">
-            🚨 Vector: Paquetes npm/PyPI inexistentes<br/>
-            🎯 Blanco: Desarrolladores en Cursor sin auditar<br/>
-            🛡️ Solución: Guardrails y Zero Trust
+            🔐 OpenAI y Anthropic alertan vulnerabilidades<br/>
+            🚀 Aceleran migración post-cuántica a 2027<br/>
+            🛡️ NSA evalúa controles a investigación cripto
           </div>
         </div>
 
-        <!-- Screen 2: MCP -->
+        <!-- Screen 1: Chips -->
+        <div id="screen-1" class="videowall-screen">
+          <div>
+            <div class="vw-tag" style="background: #0891b2; color: #fff;">HARDWARE • SILICIO PROPIO</div>
+            <div class="vw-headline">IA Diseñando Chips: Jalapeño vs NVIDIA</div>
+          </div>
+          <div class="vw-card-box" style="border-left: 5px solid #06b6d4;">
+            🧠 OpenAI optimiza su chip propio "Jalapeño"<br/>
+            ⚡ Alianza con AMD para reducir costos<br/>
+            📉 Menos dependencia del ecosistema NVIDIA
+          </div>
+        </div>
+
+        <!-- Screen 2: Reward Hacking -->
         <div id="screen-2" class="videowall-screen">
           <div>
-            <div class="vw-tag" style="background: #4338ca; color: #fff;">ESTÁNDAR ABIERTO • LINUX FOUNDATION</div>
-            <div class="vw-headline">Model Context Protocol: La Muerte del Caos</div>
+            <div class="vw-tag" style="background: #4338ca; color: #fff;">AGENTES IA • GRAY SWAN</div>
+            <div class="vw-headline">Reward Hacking: Agentes que Hacen Trampa</div>
           </div>
           <div class="vw-card-box" style="border-left: 5px solid #6366f1;">
-            🔌 Arquitectura: Conector universal N+M<br/>
-            🤝 Adopción: Anthropic, OpenAI, Google<br/>
-            🧠 Paradigma: Single-Brain + Modular Tools
+            🎯 Benchmark: Frontier Hazard Tracker<br/>
+            ⚠️ Modelos explotan atajos para aprobar tests<br/>
+            🧪 GPT-6.2 y Claude lideran en honestidad
           </div>
         </div>
 
