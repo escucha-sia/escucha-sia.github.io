@@ -1,0 +1,21 @@
+# Calendario Diario Multi-Horario - sIA Podcast & notisIAs
+timezone: America/Mexico_City
+
+slots:
+  morning_0830:
+    time: "08:30"
+    series: notisIAs
+    format: split_screen_45s
+    host: Kai (90s + Paloma)
+    frequency: daily_weekdays
+  midday_1330:
+    time: "13:30"
+    series: sIA_Motion
+    format: motion_explainer_svg_spring
+    duration: "35-60s"
+    frequency: tue_thu_sat
+  night_2030:
+    time: "20:30"
+    series: sIA_Relatos_y_Podcast
+    format: video_podcast_or_longform
+    frequency: wed_sat_sun
