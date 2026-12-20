@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inglés Animado — Sofía</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { background: #0f172a; color: #f8fafc; padding: 20px 16px; max-width: 820px; margin: 0 auto; }
+  a.back { color: #a78bfa; text-decoration: none; font-weight: 700; display: inline-block; margin-bottom: 16px; }
+  h1 { font-size: 1.7rem; color: #a78bfa; margin-bottom: 18px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; margin-bottom: 24px; }
+  .flip-card { background: transparent; height: 150px; perspective: 1000px; cursor: pointer; }
+  .flip-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.55s; transform-style: preserve-3d; }
+  .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+  .front, .back-face { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 14px; border: 2px solid #4c1d95; }
+  .front { background: #1e293b; color: #fff; font-size: 1.4rem; font-weight: 800; }
+  .back-face { background: #5b21b6; color: #fff; transform: rotateY(180deg); font-size: 1.05rem; }
+  .speak { margin-top: 8px; padding: 4px 10px; border-radius: 8px; border: none; background: #fbbf24; color: #0f172a; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
+</style>
+</head>
+<body>
+  <a class="back" href="index.html">← Volver al Portal</a>
+  <h1>🇬🇧 Flashcards 3D con Audio (Toca para girar)</h1>
+
+  <div class="grid" id="cards"></div>
+
+<script>
+  const words = [
+    { w: "patience", t: "Paciencia (ability to wait calmly)" },
+    { w: "squeeze", t: "Apretar (press firmly together)" },
+    { w: "furniture", t: "Muebles (chairs, tables, beds)" },
+    { w: "furious", t: "Furioso (extremely angry)" },
+    { w: "shallow", t: "Poco profundo (not deep)" },
+    { w: "seashore", t: "Costa / Orilla del mar" }
+  ];
+  const container = document.getElementById('cards');
+  words.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'flip-card';
+    card.innerHTML = `
+      <div class="flip-inner">
+        <div class="front">${item.w}<button class="speak" onclick="event.stopPropagation(); speak('${item.w}')">🔊 Escuchar</button></div>
+        <div class="back-face">${item.t}</div>
+      </div>`;
+    card.onclick = () => card.classList.toggle('flipped');
+    container.appendChild(card);
+  });
+  function speak(txt) {
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-US';
+      speechSynthesis.speak(u);
+    }
+  }
+</script>
+</body>
+</html>
