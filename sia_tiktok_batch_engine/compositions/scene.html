@@ -3,124 +3,66 @@
   <head>
     <meta charset="UTF-8" />
     <style>
-      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@600;700;800&family=JetBrains+Mono:wght@600;700&display=swap');
+      @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700&display=swap');
       * { margin: 0; padding: 0; box-sizing: border-box; }
-      body { width: 1080px; height: 1920px; background: #090b10; color: #ffffff; font-family: 'Inter', sans-serif; overflow: hidden; }
-      .diag-bg { position: absolute; inset: 0; background: linear-gradient(102deg, #090b10 49.8%, rgba(255,255,255,0.08) 50%, #0d111a 50.2%); }
-      .ui-stage { position: absolute; top: 240px; left: 60px; right: 60px; height: 1000px; display: flex; align-items: center; justify-content: center; opacity: 0; }
-      .pill { display: inline-block; padding: 10px 24px; border-radius: 999px; font-weight: 800; font-size: 22px; letter-spacing: 1px; box-shadow: 0 0 25px rgba(56,189,248,0.35); }
-      .pill-orange { background: #ea580c; color: #fff; box-shadow: 0 0 25px rgba(234,88,12,0.45); }
-      .pill-blue { background: #2563eb; color: #fff; box-shadow: 0 0 25px rgba(37,99,235,0.45); }
-      .mac-win { width: 100%; background: #ffffff; color: #0f172a; border-radius: 22px; overflow: hidden; box-shadow: 0 30px 60px rgba(0,0,0,0.75); }
-      .mac-bar { background: #f1f5f9; padding: 16px 22px; display: flex; align-items: center; gap: 10px; border-bottom: 1px solid #e2e8f0; }
-      .dot { width: 14px; height: 14px; border-radius: 50%; }
-      .mac-body { padding: 36px; }
-      .prompt-box { background: #f8fafc; border: 2px solid #cbd5e1; border-radius: 14px; padding: 20px; font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #334155; margin-top: 20px; }
-      .cursor { display: inline-block; width: 10px; height: 24px; background: #0f172a; vertical-align: middle; animation: blink 0.8s infinite; }
-      @keyframes blink { 0%, 50% { opacity: 1; } 51%, 100% { opacity: 0; } }
-      .sub-clean { position: absolute; bottom: 300px; left: 80px; right: 80px; text-align: center; z-index: 20; }
-      .sub-line { position: absolute; left: 0; right: 0; font-size: 36px; font-weight: 800; line-height: 1.3; color: #ffffff; text-shadow: 0 4px 18px rgba(0,0,0,0.9); opacity: 0; }
-      @keyframes uiSeq0 {
-        0%, 0.00% { opacity: 0; transform: scale(0.94) translateY(24px); }
-        1.17%, 14.64% { opacity: 1; transform: scale(1.0) translateY(0); }
-        14.84%, 100% { opacity: 0; transform: scale(1.03) translateY(-16px); }
+      body { width: 1080px; height: 1920px; background: radial-gradient(circle at 50% 35%, #111827 0%, #07090f 80%); color: #ffffff; font-family: 'Inter', sans-serif; overflow: hidden; }
+      .header { position: absolute; top: 180px; left: 70px; right: 70px; }
+      .h-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #94a3b8; letter-spacing: 3px; }
+      .h-title { font-size: 56px; font-weight: 900; margin-top: 8px; }
+      .carousel { position: absolute; top: 380px; left: 110px; right: 110px; height: 860px; }
+      .doc-card { position: absolute; inset: 0; background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%); border: 2px solid rgba(255,255,255,0.18); border-radius: 32px; padding: 60px 50px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 35px 70px rgba(0,0,0,0.8); opacity: 0; }
+      .c-date { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #ef4444; letter-spacing: 2px; }
+      .c-icon { font-size: 160px; text-align: center; filter: drop-shadow(0 0 30px rgba(56,189,248,0.4)); }
+      .c-body { font-size: 32px; font-weight: 700; line-height: 1.35; color: #e2e8f0; text-align: center; }
+      .sub-wrap { position: absolute; bottom: 320px; left: 70px; right: 70px; display: flex; justify-content: center; }
+      .sub-pill { position: absolute; background: rgba(15, 23, 42, 0.94); padding: 18px 34px; border-radius: 20px; font-size: 46px; font-weight: 900; opacity: 0; box-shadow: 0 15px 35px rgba(0,0,0,0.7); }
+      .hl-blue { background: #2563eb; padding: 4px 16px; border-radius: 12px; }
+      .hl-red { background: #dc2626; padding: 4px 16px; border-radius: 12px; }
+      @keyframes docSeq0 {
+        0%, 0.00% { opacity: 0; transform: scale(0.88) translateX(60px); }
+        1.17%, 23.28% { opacity: 1; transform: scale(1.0) translateX(0); }
+        23.48%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
       }
-      #ui-0, #sub-0 { animation: uiSeq0 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes uiSeq1 {
-        0%, 14.54% { opacity: 0; transform: scale(0.94) translateY(24px); }
-        15.81%, 34.24% { opacity: 1; transform: scale(1.0) translateY(0); }
-        34.44%, 100% { opacity: 0; transform: scale(1.03) translateY(-16px); }
+      #card-0, #sub-0 { animation: docSeq0 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      @keyframes docSeq1 {
+        0%, 23.18% { opacity: 0; transform: scale(0.88) translateX(60px); }
+        24.45%, 44.40% { opacity: 1; transform: scale(1.0) translateX(0); }
+        44.60%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
       }
-      #ui-1, #sub-1 { animation: uiSeq1 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes uiSeq2 {
-        0%, 34.14% { opacity: 0; transform: scale(0.94) translateY(24px); }
-        35.41%, 54.08% { opacity: 1; transform: scale(1.0) translateY(0); }
-        54.28%, 100% { opacity: 0; transform: scale(1.03) translateY(-16px); }
+      #card-1, #sub-1 { animation: docSeq1 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      @keyframes docSeq2 {
+        0%, 44.30% { opacity: 0; transform: scale(0.88) translateX(60px); }
+        45.57%, 63.44% { opacity: 1; transform: scale(1.0) translateX(0); }
+        63.64%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
       }
-      #ui-2, #sub-2 { animation: uiSeq2 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes uiSeq3 {
-        0%, 53.98% { opacity: 0; transform: scale(0.94) translateY(24px); }
-        55.25%, 71.68% { opacity: 1; transform: scale(1.0) translateY(0); }
-        71.88%, 100% { opacity: 0; transform: scale(1.03) translateY(-16px); }
+      #card-2, #sub-2 { animation: docSeq2 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      @keyframes docSeq3 {
+        0%, 63.34% { opacity: 0; transform: scale(0.88) translateX(60px); }
+        64.61%, 87.92% { opacity: 1; transform: scale(1.0) translateX(0); }
+        88.12%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
       }
-      #ui-3, #sub-3 { animation: uiSeq3 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes uiSeq4 {
-        0%, 71.58% { opacity: 0; transform: scale(0.94) translateY(24px); }
-        72.85%, 92.00% { opacity: 1; transform: scale(1.0) translateY(0); }
-        92.20%, 100% { opacity: 0; transform: scale(1.03) translateY(-16px); }
-      }
-      #ui-4, #sub-4 { animation: uiSeq4 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      #card-3, #sub-3 { animation: docSeq3 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
     </style>
   </head>
   <body>
     <div id="scene-root" data-composition-id="scene" data-width="1080" data-height="1920" style="position: relative; width: 1080px; height: 1920px;">
-      <div class="diag-bg"></div>
-
-      <div id="ui-0" class="ui-stage" style="gap: 40px;">
-        <div style="text-align:center;">
-          <div style="width:220px; height:220px; background:#fff; border-radius:42px; display:flex; align-items:center; justify-content:center; font-size:90px; box-shadow:0 0 40px rgba(234,88,12,0.5);">✳️</div>
-          <div class="pill pill-orange" style="margin-top:24px;">CLAUDE</div>
-        </div>
-        <div style="font-size:96px; font-weight:800; color:#facc15;">?</div>
-        <div style="text-align:center;">
-          <div style="width:220px; height:220px; background:#fff; border-radius:42px; display:flex; align-items:center; justify-content:center; font-size:90px; box-shadow:0 0 40px rgba(37,99,235,0.5);">✦</div>
-          <div class="pill pill-blue" style="margin-top:24px;">GEMINI</div>
-        </div>
+      <div class="header">
+        <div class="h-eyebrow">HECHO CON ANTIGRAVITY</div>
+        <div class="h-title">01 Documental Tech</div>
       </div>
 
-      <div id="ui-1" class="ui-stage" style="flex-direction:column; gap:20px;">
-        <div class="pill pill-blue">💻 TU COMPUTADOR</div>
-        <div class="mac-win" style="background:#0f172a; color:#fff; border:2px solid #334155;">
-          <div class="mac-bar" style="background:#1e293b; border-color:#334155;">
-            <div class="dot" style="background:#ef4444;"></div><div class="dot" style="background:#facc15;"></div><div class="dot" style="background:#22c55e;"></div>
-            <span style="margin-left:12px; font-size:18px; color:#94a3b8;">Finder • Escritorio</span>
-          </div>
-          <div class="mac-body" style="display:flex; justify-content:space-around; padding:70px 30px;">
-            <div style="text-align:center;"><div style="font-size:110px;">📁</div><div class="pill pill-orange" style="margin-top:12px;">PRUEBA CLAUDE</div></div>
-            <div style="text-align:center;"><div style="font-size:110px;">📁</div><div class="pill pill-blue" style="margin-top:12px;">PRUEBA GEMINI</div></div>
-          </div>
-        </div>
+      <div class="carousel">
+        <div id="card-0" class="doc-card"><div class="c-date">● 29 OCT 1969 • UCLA</div><div class="c-icon">🖥️</div><div class="c-body">El primer mensaje de internet solo tuvo dos letras: L O, antes de que la red se cayera por completo.</div></div>
+        <div id="card-1" class="doc-card"><div class="c-date">● 1983 • PROTOCOLO TCP/IP</div><div class="c-icon">🌐</div><div class="c-body">Años después nació el lenguaje universal que permitió conectar computadoras distintas en todo el planeta.</div></div>
+        <div id="card-2" class="doc-card"><div class="c-date">● 1991 • WORLD WIDE WEB</div><div class="c-icon">🕸️</div><div class="c-body">Tim Berners-Lee liberó la web gratis para todos, cambiando la historia humana para siempre.</div></div>
+        <div id="card-3" class="doc-card"><div class="c-date">● HOY • sIA PODCAST</div><div class="c-icon">🎧</div><div class="c-body">La próxima gran revolución ya está aquí con agentes autónomos. Escúchalo completo en sIA Podcast.</div></div>
       </div>
 
-      <div id="ui-2" class="ui-stage" style="gap: 20px;">
-        <div class="mac-win" style="flex:1;">
-          <div class="mac-bar"><div class="dot" style="background:#ef4444;"></div><div class="dot" style="background:#facc15;"></div><div class="dot" style="background:#22c55e;"></div><span style="margin-left:8px; font-weight:700;">Claude</span></div>
-          <div class="mac-body">
-            <div style="font-size:48px; text-align:center;">✳️</div>
-            <div class="prompt-box">Lee REGLAS.md completo...<span class="cursor"></span></div>
-          </div>
-        </div>
-        <div class="mac-win" style="flex:1;">
-          <div class="mac-bar"><div class="dot" style="background:#ef4444;"></div><div class="dot" style="background:#facc15;"></div><div class="dot" style="background:#22c55e;"></div><span style="margin-left:8px; font-weight:700;">Antigravity</span></div>
-          <div class="mac-body">
-            <div style="font-size:48px; text-align:center;">✦</div>
-            <div class="prompt-box">Lee REGLAS.md completo...<span class="cursor"></span></div>
-          </div>
-        </div>
-      </div>
-
-      <div id="ui-3" class="ui-stage" style="flex-direction:column; gap:28px;">
-        <div class="pill pill-blue" style="font-size:28px; padding:14px 34px;">⚡ FLUJO EN TIEMPO REAL</div>
-        <div class="mac-win" style="background:#0f172a; color:#fff; border:2px solid #22c55e; padding:50px; text-align:center;">
-          <div style="font-size:42px; font-weight:800; color:#4ade80;">100% LOCAL Y GRATIS</div>
-          <div style="font-size:26px; color:#cbd5e1; margin-top:16px;">sIA Podcast • Antigravity Studio</div>
-        </div>
-      </div>
-
-      <div id="ui-4" class="ui-stage" style="flex-direction:column; gap:24px;">
-        <div class="pill pill-orange" style="font-size:28px; padding:14px 34px;">🎧 sIA PODCAST</div>
-        <div class="mac-win" style="background:#0f172a; color:#fff; border:2px solid #38bdf8; padding:50px; text-align:center;">
-          <div style="font-size:38px; font-weight:800; color:#38bdf8;">escucha-sia.github.io</div>
-          <div style="font-size:26px; color:#cbd5e1; margin-top:16px;">Spotify • TikTok • @sia_podcast</div>
-        </div>
-      </div>
-
-      <div class="sub-clean">
-        <div id="sub-0" class="sub-line">¿Cuál es mejor para programar en tu computadora: Claude o Gemini?</div>
-        <div id="sub-1" class="sub-line">En lugar de elegir uno solo, puedes abrir dos carpetas en tu escritorio con reglas claras.</div>
-        <div id="sub-2" class="sub-line">Una ventana corre Claude para arquitectura limpia, y la otra corre Gemini en Antigravity.</div>
-        <div id="sub-3" class="sub-line">Así comparas código en tiempo real y eliges la mejor solución sin pagar de más.</div>
-        <div id="sub-4" class="sub-line">Escucha más episodios técnicos en sIA Podcast y en escucha guion sia punto github punto io.</div>
+      <div class="sub-wrap">
+        <div id="sub-0" class="sub-pill">primer <span class='hl-blue'>mensaje</span></div>
+        <div id="sub-1" class="sub-pill">lenguaje <span class='hl-blue'>universal</span></div>
+        <div id="sub-2" class="sub-pill">historia <span class='hl-red'>humana</span></div>
+        <div id="sub-3" class="sub-pill">en <span class='hl-blue'>sIA Podcast</span></div>
       </div>
     </div>
   </body>
