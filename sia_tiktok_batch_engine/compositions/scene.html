@@ -6,55 +6,89 @@
       @import url('https://fonts.googleapis.com/css2?family=Inter:wght@700;800;900&family=JetBrains+Mono:wght@700&display=swap');
       * { margin: 0; padding: 0; box-sizing: border-box; }
       body { width: 1080px; height: 1920px; background: radial-gradient(circle at 50% 35%, #111827 0%, #07090f 80%); color: #ffffff; font-family: 'Inter', sans-serif; overflow: hidden; }
-      .header { position: absolute; top: 180px; left: 70px; right: 70px; }
-      .h-eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #94a3b8; letter-spacing: 3px; }
-      .h-title { font-size: 50px; font-weight: 900; margin-top: 8px; }
-      .carousel { position: absolute; top: 380px; left: 110px; right: 110px; height: 860px; }
-      .doc-card { position: absolute; inset: 0; background: linear-gradient(160deg, #1e293b 0%, #0f172a 100%); border: 2px solid rgba(255,255,255,0.18); border-radius: 32px; padding: 60px 50px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 35px 70px rgba(0,0,0,0.8); opacity: 0; }
-      .c-date { font-family: 'JetBrains Mono', monospace; font-size: 22px; color: #ef4444; letter-spacing: 2px; }
-      .c-icon { font-size: 160px; text-align: center; }
-      .c-body { font-size: 32px; font-weight: 700; line-height: 1.35; color: #e2e8f0; text-align: center; }
-      .sub-wrap { position: absolute; bottom: 320px; left: 70px; right: 70px; display: flex; justify-content: center; }
-      .sub-pill { position: absolute; background: rgba(15, 23, 42, 0.94); padding: 18px 34px; border-radius: 20px; font-size: 44px; font-weight: 900; opacity: 0; box-shadow: 0 15px 35px rgba(0,0,0,0.7); }
-      .hl-blue { background: #2563eb; padding: 4px 16px; border-radius: 12px; }
-      .hl-red { background: #dc2626; padding: 4px 16px; border-radius: 12px; }
-      @keyframes docT0 {
-        0%, 0.00% { opacity: 0; transform: scale(0.88) translateX(60px); }
-        1.17%, 24.80% { opacity: 1; transform: scale(1.0) translateX(0); }
-        25.00%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
+      .header { position: absolute; top: 180px; left: 70px; right: 70px; display: flex; justify-content: space-between; align-items: center; }
+      .badge { font-family: 'JetBrains Mono', monospace; font-size: 20px; color: #38bdf8; border: 2px solid #0284c7; padding: 10px 22px; border-radius: 999px; background: rgba(2,132,199,0.18); }
+      .title { position: absolute; top: 270px; left: 70px; right: 70px; font-size: 48px; font-weight: 900; line-height: 1.15; }
+      .stage { position: absolute; top: 440px; left: 70px; right: 70px; height: 560px; border-radius: 28px; border: 2px solid rgba(56,189,248,0.35); background: rgba(15,23,42,0.85); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 40px; text-align: center; }
+      .sub-box { position: absolute; top: 1060px; left: 70px; right: 70px; height: 420px; background: rgba(15, 23, 42, 0.94); border: 2px solid #334155; border-radius: 24px; display: flex; align-items: center; justify-content: center; padding: 32px 40px; }
+      .sub-line { position: absolute; left: 40px; right: 40px; text-align: center; font-size: 32px; font-weight: 700; line-height: 1.38; opacity: 0; }
+      @keyframes s5m0 {
+        0%, 0.00% { opacity: 0; transform: translateY(10px); }
+        0.00%, 3.35% { opacity: 1; transform: translateY(0); }
+        3.40%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      #card-0, #sub-0 { animation: docT0 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes docT1 {
-        0%, 24.70% { opacity: 0; transform: scale(0.88) translateX(60px); }
-        25.97%, 47.92% { opacity: 1; transform: scale(1.0) translateX(0); }
-        48.12%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
+      #sub-0 { animation: s5m0 302.00s linear forwards; }
+      @keyframes s5m1 {
+        0%, 3.30% { opacity: 0; transform: translateY(10px); }
+        3.35%, 6.52% { opacity: 1; transform: translateY(0); }
+        6.57%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      #card-1, #sub-1 { animation: docT1 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes docT2 {
-        0%, 47.82% { opacity: 0; transform: scale(0.88) translateX(60px); }
-        49.09%, 72.64% { opacity: 1; transform: scale(1.0) translateX(0); }
-        72.84%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
+      #sub-1 { animation: s5m1 302.00s linear forwards; }
+      @keyframes s5m2 {
+        0%, 6.47% { opacity: 0; transform: translateY(10px); }
+        6.52%, 10.36% { opacity: 1; transform: translateY(0); }
+        10.41%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      #card-2, #sub-2 { animation: docT2 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
-      @keyframes docT3 {
-        0%, 72.54% { opacity: 0; transform: scale(0.88) translateX(60px); }
-        73.81%, 85.52% { opacity: 1; transform: scale(1.0) translateX(0); }
-        85.72%, 100% { opacity: 0; transform: scale(0.88) translateX(-60px); }
+      #sub-2 { animation: s5m2 302.00s linear forwards; }
+      @keyframes s5m3 {
+        0%, 10.31% { opacity: 0; transform: translateY(10px); }
+        10.36%, 13.28% { opacity: 1; transform: translateY(0); }
+        13.33%, 100% { opacity: 0; transform: translateY(-10px); }
       }
-      #card-3, #sub-3 { animation: docT3 30.00s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+      #sub-3 { animation: s5m3 302.00s linear forwards; }
+      @keyframes s5m4 {
+        0%, 13.23% { opacity: 0; transform: translateY(10px); }
+        13.28%, 16.32% { opacity: 1; transform: translateY(0); }
+        16.37%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      #sub-4 { animation: s5m4 302.00s linear forwards; }
+      @keyframes s5m5 {
+        0%, 16.27% { opacity: 0; transform: translateY(10px); }
+        16.32%, 19.21% { opacity: 1; transform: translateY(0); }
+        19.26%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      #sub-5 { animation: s5m5 302.00s linear forwards; }
+      @keyframes s5m6 {
+        0%, 19.16% { opacity: 0; transform: translateY(10px); }
+        19.21%, 22.35% { opacity: 1; transform: translateY(0); }
+        22.40%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      #sub-6 { animation: s5m6 302.00s linear forwards; }
+      @keyframes s5m7 {
+        0%, 22.30% { opacity: 0; transform: translateY(10px); }
+        22.35%, 24.91% { opacity: 1; transform: translateY(0); }
+        24.96%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      #sub-7 { animation: s5m7 302.00s linear forwards; }
+      @keyframes s5m8 {
+        0%, 24.86% { opacity: 0; transform: translateY(10px); }
+        24.91%, 27.09% { opacity: 1; transform: translateY(0); }
+        27.14%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      #sub-8 { animation: s5m8 302.00s linear forwards; }
+      @keyframes s5m9 {
+        0%, 27.04% { opacity: 0; transform: translateY(10px); }
+        27.09%, 29.99% { opacity: 1; transform: translateY(0); }
+        30.04%, 100% { opacity: 0; transform: translateY(-10px); }
+      }
+      #sub-9 { animation: s5m9 302.00s linear forwards; }
     </style>
   </head>
   <body>
     <div id="scene-root" data-composition-id="scene" data-width="1080" data-height="1920" style="position: relative; width: 1080px; height: 1920px;">
-      <div class="header"><div class="h-eyebrow">💻 sIA DOC #03 • HISTORIA</div><div class="h-title">Pioneras del Código</div></div>
-      <div class="carousel">        <div id="card-0" class="doc-card"><div class="c-date">● ORIGEN</div><div class="c-icon">✨</div><div class="c-body">Mujeres ingenieras sentaron las bases del software moderno.</div></div>
-        <div id="card-1" class="doc-card"><div class="c-date">● 1969 • APOLO 11</div><div class="c-icon">🚀</div><div class="c-body">Margaret Hamilton salvó el alunizaje con software tolerante a fallos.</div></div>
-        <div id="card-2" class="doc-card"><div class="c-date">● HOY • IA GLOBAL</div><div class="c-icon">🌍</div><div class="c-body">Nuevas generaciones liderando arquitectura e IA.</div></div>
-        <div id="card-3" class="doc-card"><div class="c-date">● sIA PODCAST</div><div class="c-icon">🎧</div><div class="c-body">Disponible en Spotify y TikTok @sia_podcast.</div></div></div>
-      <div class="sub-wrap">        <div id="sub-0" class="sub-pill">en <span class='hl-blue'>código</span></div>
-        <div id="sub-1" class="sub-pill">Apolo <span class='hl-blue'>11</span></div>
-        <div id="sub-2" class="sub-pill">sin <span class='hl-blue'>barreras</span></div>
-        <div id="sub-3" class="sub-pill">sIA <span class='hl-red'>Podcast</span></div></div>
+      <div class="header"><div class="badge">💼 sIA CORP #05</div><div style="color:#94a3b8; font-family:'JetBrains Mono';">5.0 min • sIA</div></div>
+      <div class="title">Los $32B de NVIDIA en Riesgo</div>
+      <div class="stage"><div style="font-size:130px;">🎙️</div><div style="margin-top:24px; font-family:'JetBrains Mono'; font-size:24px; color:#38bdf8;">EPISODIO COMPLETO • SPOTIFY & TIKTOK</div></div>
+      <div class="sub-box">        <div id="sub-0" class="sub-line">Bienvenidos a sIA Corp, episodio cinco. Hoy cerramos el año analizando la jugada financiera más arriesgada de NVIDIA rumbo a dos mil veintisiete.</div>
+        <div id="sub-1" class="sub-line">De acuerdo con análisis recientes de Morningstar y PitchBook, NVIDIA tiene treinta y dos mil millones de dólares comprometidos en acuerdos condicionados de cómputo y nube.</div>
+        <div id="sub-2" class="sub-line">Gran parte de esa exposición está ligada directamente a los grandes laboratorios de inteligencia artificial como Open A I, Anthropic y x A I, además de nuevas nubes especializadas.</div>
+        <div id="sub-3" class="sub-line">Es un círculo fascinante pero delicado: NVIDIA invierte o financia capacidad de cómputo para que estas empresas compren sus propios procesadores.</div>
+        <div id="sub-4" class="sub-line">El riesgo aparece si alguno de estos clientes enfrenta retrasos regulatorios, incidentes de seguridad graves o decide diseñar sus propios chips.</div>
+        <div id="sub-5" class="sub-line">De hecho, ya vimos cómo Open A I y Google están usando inteligencia artificial para diseñar silicio propio como el chip Jalapeño junto a A M D.</div>
+        <div id="sub-6" class="sub-line">Si la demanda se enfría o las nubes especializadas no logran rentabilidad, esos treinta y dos mil millones podrían convertirse en presión financiera real.</div>
+        <div id="sub-7" class="sub-line">Aun así, Jensen Huang apuesta por mantener el liderazgo ofreciendo incluso modelos propios gratuitos optimizados para su hardware.</div>
+        <div id="sub-8" class="sub-line">El dos mil veintisiete será el año de la verdad para la cadena de suministro de la inteligencia artificial.</div>
+        <div id="sub-9" class="sub-line">Gracias por acompañarnos en sIA Corp. Suscríbete en Spotify y TikTok en arroba sia guion bajo podcast. ¡Feliz cierre de año!</div></div>
     </div>
   </body>
 </html>

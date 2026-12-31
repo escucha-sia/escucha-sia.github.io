@@ -51,11 +51,11 @@ def check_video(video_path: Path):
 
     duration = float(meta.get("format", {}).get("duration", 0))
     print(f"⏱️ Duración real: {duration:.2f} segundos")
-    if duration < 30.0 or duration > 60.0:
-        print(f"❌ ERROR: La duración {duration:.2f}s está fuera del límite admitido (30s - 60s).")
+    if duration < 300.0:
+        print(f"❌ ERROR: La duración {duration:.2f}s es menor al mínimo obligatorio de 5 minutos (300.0s).")
         return False
     else:
-        print("   [PASS] Duración dentro del rango canónico para Reels/TikTok.")
+        print("   [PASS] Duración >= 5 minutos (300s) confirmada.")
 
     streams = meta.get("streams", [])
     video_stream = next((s for s in streams if s.get("codec_type") == "video"), None)
